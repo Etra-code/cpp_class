@@ -1,0 +1,40 @@
+#include <stdio.h> 
+#include <iostream>
+class vector { 
+public: 
+    vector(): num( 0 ) , x( nullptr )
+    {
+        x = new int[ num ];
+        std::cout << "Vector called" << std::endl;
+    }
+
+    vector( int n ): num( n ) 
+    {
+        x = new int[ num ];
+        for ( int i = 0; i < num; i++ ) 
+            x[ i ] = 0;
+        std::cout << "Vector called" << std::endl;
+    }
+    ~vector( ){
+        delete [] x;
+        std::cout << "Vector destroyed" << std::endl;
+    } 
+    void print( ){
+        if ( x == nullptr ) {
+            std::cout << "Vector is Empty" << std::endl;
+            return;
+        }
+        for ( int i = 0; i < num; i++ ) 
+            std::cout << x[ i ] << " "; 
+        std::cout << std::endl;
+    } 
+    int num;
+    int* x; 
+    }; 
+
+int main(int argc, char *argv[]) { 
+    vector v1( 3 ), v2;
+    v1.print( ); 
+    v2.print( ); 
+    return 0; 
+}
