@@ -108,7 +108,7 @@ public:
         if (r < 0 || r >= num1 || c < 0 || c >= num2) {
             throw "matrix: out of bounds";
         }
-        return x[c + r * num2];
+        return this->x[c + r * num2];
     }
     const T& operator()(int r, int c) const {
         if (r < 0 || r >= num1 || c < 0 || c >= num2) {
@@ -181,6 +181,7 @@ public:
         // ランダムなぷよを生成するように修正してください
         active(0, 2) = rand() % 4 + 1; // 1から4のランダムな色を生成
         active(0, 3) = rand() % 4 + 1; // 1から4のランダムな色を生成
+        puyo_dir = 0; //
     }
 
     // ぷよの着地判定．着地したぷよの数を返す
@@ -189,17 +190,19 @@ public:
         int num_landed = 0;         // 着地したぷよの数を数える変数
 
         // 1番下に到達したぷよを着地と判定する
-        {
-            int r = active.rows() - 1;
+        // 下から上に向かって判定する（連鎖的な着地を正しく処理するため）
+        for (int r = active.rows() - 1; r >= 0; r--) {
             for (int c = 0; c < active.cols(); c++) {
                 if (active(r, c) != NONE) {
-                    // 着地判定されたぷよを消す．本処理は必要に応じて変更する．
-                    active(r, c) = NONE;
-                    num_landed++;
+                    // 盤面の底に着いたか、すぐ下にstackのぷよがあるか
+                    if (r == active.rows() - 1 || stack(r + 1, c) != NONE) {
+                        stack(r, c) = active(r, c); // stackに固定
+                        active(r, c) = NONE;        // activeから消去
+                        num_landed++;
+                    }
                 }
             }
         }
-
         return num_landed;
     }
 
@@ -260,7 +263,59 @@ public:
         // アクティブ側にコピー
         active = temp;
     }
+    // 回転処理
+    void Rotate() {
+        PuyoArray &active = *this;
+        if (active.count() != 2) return; // ぷよが2つ揃っている時のみ回転
+
+        // 2つのぷよの座標を探す
+        int r1 = -1, c1 = -1, r2 = -1, c2 = -1;
+        for (int r = 0; r < active.rows(); r++) {
+            for (int c = 0; c < active.cols(); c++) {
+                if (active(r, c) != NONE) {
+                    if (r1 == -1) { r1 = r; c1 = c; }
+                    else { r2 = r; c2 = c; }
+                }
+            }
+        }
+
+        // 現在の回転状態から、どちらが軸(anchor)でどちらが動く側(sub)かを判定
+        int r_anchor, c_anchor, r_sub, c_sub;
+        if (puyo_dir == 0) { // 右
+            r_anchor = r1; c_anchor = c1;
+            r_sub = r2; c_sub = c2;
+        } else if (puyo_dir == 1) { // 下
+            r_anchor = r1; c_anchor = c1;
+            r_sub = r2; c_sub = c2;
+        } else if (puyo_dir == 2) { // 左
+            r_sub = r1; c_sub = c1;
+            r_anchor = r2; c_anchor = c2;
+        } else { // 上
+            r_sub = r1; c_sub = c1;
+            r_anchor = r2; c_anchor = c2;
+        }
+
+        int color_sub = active(r_sub, c_sub);
+        int new_r = r_anchor, new_c = c_anchor;
+        int new_dir = puyo_dir;
+
+        // 次の回転先を計算
+        if (puyo_dir == 0) { new_dir = 1; new_r = r_anchor + 1; }
+        else if (puyo_dir == 1) { new_dir = 2; new_c = c_anchor - 1; }
+        else if (puyo_dir == 2) { new_dir = 3; new_r = r_anchor - 1; }
+        else { new_dir = 0; new_c = c_anchor + 1; }
+
+        // 盤面外エラーで落ちないように最低限のチェックをしてから移動
+        if (new_r >= 0 && new_r < active.rows() && new_c >= 0 && new_c < active.cols()) {
+            active(r_sub, c_sub) = NONE;
+            active(new_r, new_c) = color_sub;
+            puyo_dir = new_dir;
+        }
+    }
+
 };
+
+
 
 // 矩形を描画
 void draw_rectangle(int r1, int c1, int r2, int c2, int color)
@@ -386,6 +441,10 @@ int main(int argc, char **argv) {
         case KEY_RIGHT:
             active.MoveRight(stack);
             break;
+        case 'z':
+        case 'Z':
+            active.Rotate();
+            break;
         case 'q':  // q or Q の入力で終了する
         case 'Q':
             loop = false;
@@ -394,15 +453,16 @@ int main(int argc, char **argv) {
             break;
         }
 
-        // 処理速度調整のためのif文
+    // 処理速度調整のためのif文
         if (delay % waitCount == 0) {
-            // ぷよ下に移動
+            // ぷよを下に移動
             active.MoveDown(stack);
 
-            // ぷよ着地判定
-            if(active.MoveLandedPuyo(stack) > 0)
-            {
-                // 着地していたら新しいぷよ生成
+            // 着地判定
+            active.MoveLandedPuyo(stack);
+            
+            // 重要：画面上の active プヨが全て「着地（＝NONE）」した時だけ、新しく生成する
+            if (active.count() == 0) {
                 active.GeneratePuyo();
             }
         }
