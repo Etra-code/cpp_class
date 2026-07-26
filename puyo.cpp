@@ -252,7 +252,7 @@ public:
         // 1つ下の位置にぷよを移動させる
         for (int r = temp.rows() - 2; r >= 0; r--) {
             for (int c = 0; c < temp.cols(); c++) {
-                if (temp(r, c) != NONE && temp(r + 1, c) == NONE) {
+                if (temp(r, c) != NONE && temp(r + 1, c) == NONE && stack(r + 1, c) == NONE) {
                     temp(r + 1, c) = temp(r, c);    // 一つ下にぷよをコピー
                     temp(r, c) = NONE;              // 元の位置のぷよは消す
 
@@ -313,6 +313,44 @@ public:
         }
     }
 
+<<<<<<< HEAD
+=======
+    // 4つ以上連結したぷよを消去する
+    int ErasePuyo(PuyoArray &erased) {
+        PuyoArray &active = *this;
+        for (int c = 0; c < active.cols(); c++) {
+            for (int r = 0; r < active.rows(); r++) {
+                if (active(r, c) == NONE) continue;
+                
+                PuyoArray tstack(active);
+                PuyoArray terased(active.rows(), active.cols());
+                tstack.ErasePuyo(terased, r, c, tstack(r, c));
+                
+                if (terased.count() >= 4) {
+                    erased = erased | terased;
+                    active = tstack;
+                }
+            }
+        }
+        return erased.count();
+    }
+
+    // 再帰的に連結を調べる
+    void ErasePuyo(PuyoArray &erased, int r, int c, int puyocolor) {
+        PuyoArray &active = *this;
+        if (r < 0 || r >= active.rows() || c < 0 || c >= active.cols()) return;
+        if (active(r, c) != puyocolor || puyocolor == NONE) return;
+
+        erased(r, c) = puyocolor;
+        active(r, c) = NONE;
+
+        ErasePuyo(erased, r - 1, c, puyocolor);
+        ErasePuyo(erased, r + 1, c, puyocolor);
+        ErasePuyo(erased, r, c - 1, puyocolor);
+        ErasePuyo(erased, r, c + 1, puyocolor);
+    }
+
+>>>>>>> 2ea6a0b1cc2e4358545acd1c1ba650784d04a203
 };
 
 
@@ -390,7 +428,6 @@ switch (puyo(r, c)) {
 int main(int argc, char **argv) {
     prctl(PR_SET_PTRACER, PR_SET_PTRACER_ANY, 0, 0, 0);
 
-
     srand((unsigned int)time(NULL));
     // 画面の初期化
     initscr();
@@ -423,6 +460,9 @@ int main(int argc, char **argv) {
 
     // 最初のぷよ生成
     active.GeneratePuyo();
+    
+    // ★追加：プレイヤーが操作可能な状態かどうかのフラグ
+    bool player_control = true; 
 
     int delay = 0;
     int waitCount = 6;
@@ -433,6 +473,7 @@ int main(int argc, char **argv) {
         // キー入力受付
         int ch = getch();
 
+<<<<<<< HEAD
         // 入力キーごとの処理
         switch (ch) {
         case KEY_LEFT:
@@ -447,10 +488,30 @@ int main(int argc, char **argv) {
             break;
         case 'q':  // q or Q の入力で終了する
         case 'Q':
+=======
+        // ★変更：プレイヤー操作可能な時のみ移動や回転を受け付ける
+        if (player_control) {
+            switch (ch) {
+            case KEY_LEFT:
+                active.MoveLeft(stack);
+                break;
+            case KEY_RIGHT:
+                active.MoveRight(stack);
+                break;
+            case 'z':
+            case 'Z':
+                active.Rotate();
+                break;
+            default:
+                break;
+            }
+        }
+        
+        // ★変更：qの終了処理は連鎖中でも常に受け付けるように分離
+        if (ch == 'q' || ch == 'Q') {
+>>>>>>> 2ea6a0b1cc2e4358545acd1c1ba650784d04a203
             loop = false;
             continue;
-        default:
-            break;
         }
 
     // 処理速度調整のためのif文
@@ -461,9 +522,49 @@ int main(int argc, char **argv) {
             // 着地判定
             active.MoveLandedPuyo(stack);
             
+<<<<<<< HEAD
             // 重要：画面上の active プヨが全て「着地（＝NONE）」した時だけ、新しく生成する
             if (active.count() == 0) {
                 active.GeneratePuyo();
+=======
+            // 重要：画面上の active プヨが全て「着地（＝NONE）」した時だけ処理する
+            if (active.count() == 0) {
+                PuyoArray erased(stack.rows(), stack.cols());
+                if (stack.ErasePuyo(erased) > 0) {
+                    
+                    // ★追加：連鎖が始まったので操作不可にする
+                    player_control = false; 
+                    
+                    // ★追加：ぷよが消えた瞬間を画面に描画して少し待つ（講義資料のヒントより）
+                    display(active | stack);
+                    usleep(GMCLOCK * 5); 
+
+                    // 削除された場合、空中に浮いているぷよをactiveに移動
+                    for (int r = stack.rows() - 2; r >= 0; r--) {
+                        for (int c = 0; c < stack.cols(); c++) {
+                            if (stack(r, c) != NONE) {
+                                bool is_floating = false;
+                                for (int i = r + 1; i < stack.rows(); i++) {
+                                    if (stack(i, c) == NONE) {
+                                        is_floating = true;
+                                        break;
+                                    }
+                                }
+                                if (is_floating) {
+                                    active(r, c) = stack(r, c);
+                                    stack(r, c) = NONE;
+                                }
+                            }
+                        }
+                    }
+                } else {
+                    // 何も消えなかったら新しいぷよを生成
+                    active.GeneratePuyo();
+                    
+                    // ★追加：新しいぷよが出たので操作可能に戻す
+                    player_control = true; 
+                }
+>>>>>>> 2ea6a0b1cc2e4358545acd1c1ba650784d04a203
             }
         }
         delay++;
