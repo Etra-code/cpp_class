@@ -20,22 +20,24 @@ enum puyocolor {
 };
 
 //vectorクラス
+//templateの追加
+template<class T>
 class vector {
 protected:
     int num;
-    int* x;
+    T* x; //型を変更
 
 public:
     vector() : num(0), x(nullptr) {}
     
     vector(int n) : num(n) {
-        x = new int[num];
+        x = new T[num];//型をTに変更
         for (int i = 0; i < num; i++) x[i] = 0;
     }
 
     // コピーコンストラクタ
     vector(const vector &v) : num(v.num) {
-        x = new int[num];
+        x = new T[num];
         for (int i = 0; i < num; i++) x[i] = v.x[i];
     }
 
@@ -48,7 +50,7 @@ public:
         if (this != &v) {
             delete[] x;
             num = v.num;
-            x = new int[num];
+            x = new T[num];
             for (int i = 0; i < num; i++) x[i] = v.x[i];
         }
         return *this;
@@ -58,13 +60,14 @@ public:
     int size() const { return num; }
 
     // アクセス演算子（範囲外アクセスの例外処理を追加）
-    int& operator[](int index) {
+    //戻り値変更
+    T& operator[](int index) {
         if (index < 0 || index >= num) {
             throw "vector: out of bounds";
         }
         return x[index];
     }
-    const int& operator[](int index) const {
+    const T& operator[](int index) const {
         if (index < 0 || index >= num) {
             throw "vector: out of bounds";
         }
@@ -75,19 +78,21 @@ public:
 };
 
 // matrixクラス
-class matrix : public vector {
+//こっちもテンプレ追加
+template<class T>
+class matrix : public vector<T> {
 protected:
     int num1; // 行数
     int num2; // 列数
 
 public:
-    matrix() : vector(), num1(0), num2(0) {}
-    matrix(int r, int c) : vector(r * c), num1(r), num2(c) {}
-    matrix(const matrix &m) : vector(m), num1(m.num1), num2(m.num2) {}
+    matrix() : vector<T>(), num1(0), num2(0) {}
+    matrix(int r, int c) : vector<T>(r * c), num1(r), num2(c) {}
+    matrix(const matrix &m) : vector<T>(m), num1(m.num1), num2(m.num2) {}
 
     matrix& operator=(const matrix& m) {
         if (this != &m) {
-            vector::operator=(m);
+            vector<T>::operator=(m);
             num1 = m.num1;
             num2 = m.num2;
         }
@@ -99,17 +104,17 @@ public:
     int cols() const { return num2; }
 
     // アクセス演算子（範囲外アクセスの例外処理を追加）
-    int& operator()(int r, int c) {
+    T& operator()(int r, int c) {
         if (r < 0 || r >= num1 || c < 0 || c >= num2) {
             throw "matrix: out of bounds";
         }
-        return x[c + r * num2];
+        return this->x[c + r * num2];
     }
-    const int& operator()(int r, int c) const {
+    const T& operator()(int r, int c) const {
         if (r < 0 || r >= num1 || c < 0 || c >= num2) {
             throw "matrix: out of bounds";
         }
-        return x[c + r * num2];
+        return  this->x[c + r * num2];
     }
 
     void print() const override {}
@@ -117,21 +122,24 @@ public:
 // ぷよぷよの盤面を管理するクラス
 // オブジェクト指向言語及び演習１で作成した matrix クラスを継承して作成します
 // 講義資料の説明に沿って matrix クラスの機能拡張を済ませておいてください．
-class PuyoArray : public matrix {
+//回転と継承元をmatrix<int>に変更
+class PuyoArray : public matrix<int> {
 public:
-    typedef matrix base;
+    typedef matrix<int> base;
+    int puyo_dir;//向きの設定（0:右, 1:下, 2:左, 3:上）
 
     // デフォルトコンストラクタ（独自のメンバ変数を追加した場合は適宜修正すること）
-    PuyoArray(){}
+    PuyoArray() : base(), puyo_dir(0) {}
     // 盤面サイズを指定して初期化するコンストラクタ（独自のメンバ変数を追加した場合は適宜修正すること）
-    PuyoArray(int rows, int cols) : base(rows, cols){}
+    PuyoArray(int rows, int cols) : base(rows, cols) , puyo_dir(0){}
     // コピーコンストラクタ（独自のメンバ変数を追加した場合は適宜修正すること）
-    PuyoArray(const PuyoArray &puyo) : base(puyo){}
+    PuyoArray(const PuyoArray &puyo) : base(puyo), puyo_dir(puyo.puyo_dir){}
 
 public:
     // 代入演算子（独自のメンバ変数を追加した場合は適宜修正すること）
     void operator =(const PuyoArray &puyo) {
         base::operator =(puyo);
+        puyo_dir = puyo.puyo_dir;
     }
 
     // 2つのぷよ配列で同じ位置にぷよが存在する場合は true を返し，
@@ -173,6 +181,7 @@ public:
         // ランダムなぷよを生成するように修正してください
         active(0, 2) = rand() % 4 + 1; // 1から4のランダムな色を生成
         active(0, 3) = rand() % 4 + 1; // 1から4のランダムな色を生成
+        puyo_dir = 0; //
     }
 
     // ぷよの着地判定．着地したぷよの数を返す
@@ -181,17 +190,19 @@ public:
         int num_landed = 0;         // 着地したぷよの数を数える変数
 
         // 1番下に到達したぷよを着地と判定する
-        {
-            int r = active.rows() - 1;
+        // 下から上に向かって判定する（連鎖的な着地を正しく処理するため）
+        for (int r = active.rows() - 1; r >= 0; r--) {
             for (int c = 0; c < active.cols(); c++) {
                 if (active(r, c) != NONE) {
-                    // 着地判定されたぷよを消す．本処理は必要に応じて変更する．
-                    active(r, c) = NONE;
-                    num_landed++;
+                    // 盤面の底に着いたか、すぐ下にstackのぷよがあるか
+                    if (r == active.rows() - 1 || stack(r + 1, c) != NONE) {
+                        stack(r, c) = active(r, c); // stackに固定
+                        active(r, c) = NONE;        // activeから消去
+                        num_landed++;
+                    }
                 }
             }
         }
-
         return num_landed;
     }
 
@@ -252,7 +263,59 @@ public:
         // アクティブ側にコピー
         active = temp;
     }
+    // 回転処理
+    void Rotate() {
+        PuyoArray &active = *this;
+        if (active.count() != 2) return; // ぷよが2つ揃っている時のみ回転
+
+        // 2つのぷよの座標を探す
+        int r1 = -1, c1 = -1, r2 = -1, c2 = -1;
+        for (int r = 0; r < active.rows(); r++) {
+            for (int c = 0; c < active.cols(); c++) {
+                if (active(r, c) != NONE) {
+                    if (r1 == -1) { r1 = r; c1 = c; }
+                    else { r2 = r; c2 = c; }
+                }
+            }
+        }
+
+        // 現在の回転状態から、どちらが軸(anchor)でどちらが動く側(sub)かを判定
+        int r_anchor, c_anchor, r_sub, c_sub;
+        if (puyo_dir == 0) { // 右
+            r_anchor = r1; c_anchor = c1;
+            r_sub = r2; c_sub = c2;
+        } else if (puyo_dir == 1) { // 下
+            r_anchor = r1; c_anchor = c1;
+            r_sub = r2; c_sub = c2;
+        } else if (puyo_dir == 2) { // 左
+            r_sub = r1; c_sub = c1;
+            r_anchor = r2; c_anchor = c2;
+        } else { // 上
+            r_sub = r1; c_sub = c1;
+            r_anchor = r2; c_anchor = c2;
+        }
+
+        int color_sub = active(r_sub, c_sub);
+        int new_r = r_anchor, new_c = c_anchor;
+        int new_dir = puyo_dir;
+
+        // 次の回転先を計算
+        if (puyo_dir == 0) { new_dir = 1; new_r = r_anchor + 1; }
+        else if (puyo_dir == 1) { new_dir = 2; new_c = c_anchor - 1; }
+        else if (puyo_dir == 2) { new_dir = 3; new_r = r_anchor - 1; }
+        else { new_dir = 0; new_c = c_anchor + 1; }
+
+        // 盤面外エラーで落ちないように最低限のチェックをしてから移動
+        if (new_r >= 0 && new_r < active.rows() && new_c >= 0 && new_c < active.cols()) {
+            active(r_sub, c_sub) = NONE;
+            active(new_r, new_c) = color_sub;
+            puyo_dir = new_dir;
+        }
+    }
+
 };
+
+
 
 // 矩形を描画
 void draw_rectangle(int r1, int c1, int r2, int c2, int color)
@@ -378,6 +441,10 @@ int main(int argc, char **argv) {
         case KEY_RIGHT:
             active.MoveRight(stack);
             break;
+        case 'z':
+        case 'Z':
+            active.Rotate();
+            break;
         case 'q':  // q or Q の入力で終了する
         case 'Q':
             loop = false;
@@ -386,15 +453,16 @@ int main(int argc, char **argv) {
             break;
         }
 
-        // 処理速度調整のためのif文
+    // 処理速度調整のためのif文
         if (delay % waitCount == 0) {
-            // ぷよ下に移動
+            // ぷよを下に移動
             active.MoveDown(stack);
 
-            // ぷよ着地判定
-            if(active.MoveLandedPuyo(stack) > 0)
-            {
-                // 着地していたら新しいぷよ生成
+            // 着地判定
+            active.MoveLandedPuyo(stack);
+            
+            // 重要：画面上の active プヨが全て「着地（＝NONE）」した時だけ、新しく生成する
+            if (active.count() == 0) {
                 active.GeneratePuyo();
             }
         }
