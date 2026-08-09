@@ -1,0 +1,415 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="ja">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>My Project: puyo.cpp ファイル</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">My Project
+   </div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- 構築: Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+$(function() {
+  initMenu('',true,false,'search.php','検索');
+  $(document).ready(function() { init_search(); });
+});
+/* @license-end */
+</script>
+<div id="main-nav"></div>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">読み取り中…</div>
+<div class="SRStatus" id="Searching">検索中…</div>
+<div class="SRStatus" id="NoMatches">一致する文字列を見つけられません</div>
+</div>
+</div>
+</div>
+</div>
+
+</div><!-- top -->
+<div class="header">
+  <div class="summary">
+<a href="#nested-classes">クラス</a> &#124;
+<a href="#define-members">マクロ定義</a> &#124;
+<a href="#enum-members">列挙型</a> &#124;
+<a href="#func-members">関数</a>  </div>
+  <div class="headertitle"><div class="title">puyo.cpp ファイル</div></div>
+</div><!--header-->
+<div class="contents">
+<div class="textblock"><code>#include &lt;iostream&gt;</code><br />
+<code>#include &lt;curses.h&gt;</code><br />
+<code>#include &lt;unistd.h&gt;</code><br />
+<code>#include &lt;cstdlib&gt;</code><br />
+<code>#include &lt;ctime&gt;</code><br />
+<code>#include &lt;sys/prctl.h&gt;</code><br />
+<code>#include &lt;algorithm&gt;</code><br />
+</div><div class="textblock"><div class="dynheader">
+puyo.cpp の依存先関係図:</div>
+<div class="dyncontent">
+<div class="center"><img src="puyo_8cpp__incl.png" border="0" usemap="#apuyo_8cpp" alt=""/></div>
+<map name="apuyo_8cpp" id="apuyo_8cpp">
+<area shape="rect" title=" " alt="" coords="302,5,383,31"/>
+<area shape="rect" title=" " alt="" coords="5,79,85,104"/>
+<area shape="poly" title=" " alt="" coords="303,32,99,80,98,75,301,26"/>
+<area shape="rect" title=" " alt="" coords="110,79,186,104"/>
+<area shape="poly" title=" " alt="" coords="312,33,193,76,192,71,310,28"/>
+<area shape="rect" title=" " alt="" coords="211,79,285,104"/>
+<area shape="poly" title=" " alt="" coords="329,33,276,72,273,68,326,29"/>
+<area shape="rect" title=" " alt="" coords="310,79,375,104"/>
+<area shape="poly" title=" " alt="" coords="345,31,345,65,340,65,340,31"/>
+<area shape="rect" title=" " alt="" coords="400,79,459,104"/>
+<area shape="poly" title=" " alt="" coords="358,29,406,68,403,72,355,33"/>
+<area shape="rect" title=" " alt="" coords="483,79,573,104"/>
+<area shape="poly" title=" " alt="" coords="373,28,486,71,484,76,371,33"/>
+<area shape="rect" title=" " alt="" coords="597,79,683,104"/>
+<area shape="poly" title=" " alt="" coords="384,26,584,74,583,79,383,32"/>
+</map>
+</div>
+</div><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="nested-classes" name="nested-classes"></a>
+クラス</h2></td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classvector.html">vector&lt; T &gt;</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">1次元の動的配列を管理する基底クラス  <a href="classvector.html#details">[詳解]</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classmatrix.html">matrix&lt; T &gt;</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">2次元配列を管理するクラス  <a href="classmatrix.html#details">[詳解]</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classPuyoArray.html">PuyoArray</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">ぷよぷよの盤面管理およびゲームロジックを担当するクラス  <a href="classPuyoArray.html#details">[詳解]</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="define-members" name="define-members"></a>
+マクロ定義</h2></td></tr>
+<tr class="memitem:a3ef3658eaf80df856574f6dbdb019911" id="r_a3ef3658eaf80df856574f6dbdb019911"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="puyo_8cpp.html#a3ef3658eaf80df856574f6dbdb019911">GMCLOCK</a>&#160;&#160;&#160;15000</td></tr>
+<tr class="memdesc:a3ef3658eaf80df856574f6dbdb019911"><td class="mdescLeft">&#160;</td><td class="mdescRight">ゲームの進行速度を調整するためのスリープ時間（マイクロ秒）  <br /></td></tr>
+<tr class="separator:a3ef3658eaf80df856574f6dbdb019911"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="enum-members" name="enum-members"></a>
+列挙型</h2></td></tr>
+<tr class="memitem:aac7925c5e10dabd92111f04840ea9f92" id="r_aac7925c5e10dabd92111f04840ea9f92"><td class="memItemLeft" align="right" valign="top">enum &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="puyo_8cpp.html#aac7925c5e10dabd92111f04840ea9f92">puyocolor</a> { <br />
+&#160;&#160;<a class="el" href="puyo_8cpp.html#aac7925c5e10dabd92111f04840ea9f92ac157bdf0b85a40d2619cbc8bc1ae5fe2">NONE</a> = 0
+, <a class="el" href="puyo_8cpp.html#aac7925c5e10dabd92111f04840ea9f92af80f9a890089d211842d59625e561f88">RED</a>
+, <a class="el" href="puyo_8cpp.html#aac7925c5e10dabd92111f04840ea9f92a35d6719cb4d7577c031b3d79057a1b79">BLUE</a>
+, <a class="el" href="puyo_8cpp.html#aac7925c5e10dabd92111f04840ea9f92aa60bd322f93178d68184e30e162571ca">GREEN</a>
+, <br />
+&#160;&#160;<a class="el" href="puyo_8cpp.html#aac7925c5e10dabd92111f04840ea9f92ae735a848bf82163a19236ead1c3ef2d2">YELLOW</a>
+<br />
+ }</td></tr>
+<tr class="memdesc:aac7925c5e10dabd92111f04840ea9f92"><td class="mdescLeft">&#160;</td><td class="mdescRight">ぷよの色を表す列挙型  <a href="puyo_8cpp.html#aac7925c5e10dabd92111f04840ea9f92">[詳解]</a><br /></td></tr>
+<tr class="separator:aac7925c5e10dabd92111f04840ea9f92"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="func-members" name="func-members"></a>
+関数</h2></td></tr>
+<tr class="memitem:ae92b874f3b20eda49bdd69e82fae8d0d" id="r_ae92b874f3b20eda49bdd69e82fae8d0d"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="puyo_8cpp.html#ae92b874f3b20eda49bdd69e82fae8d0d">draw_rectangle</a> (int r1, int c1, int r2, int c2, int color)</td></tr>
+<tr class="memdesc:ae92b874f3b20eda49bdd69e82fae8d0d"><td class="mdescLeft">&#160;</td><td class="mdescRight">画面上に矩形（枠線）を描画する  <br /></td></tr>
+<tr class="separator:ae92b874f3b20eda49bdd69e82fae8d0d"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a6a83465b49ffbee197907d81e105c12c" id="r_a6a83465b49ffbee197907d81e105c12c"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="puyo_8cpp.html#a6a83465b49ffbee197907d81e105c12c">DrawNextPuyo</a> (int r, int c, int color)</td></tr>
+<tr class="memdesc:a6a83465b49ffbee197907d81e105c12c"><td class="mdescLeft">&#160;</td><td class="mdescRight">ネクストぷよを1マス描画する専用関数  <br /></td></tr>
+<tr class="separator:a6a83465b49ffbee197907d81e105c12c"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a9ad073463064148f84f494d0dc430eb9" id="r_a9ad073463064148f84f494d0dc430eb9"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="puyo_8cpp.html#a9ad073463064148f84f494d0dc430eb9">display</a> (const <a class="el" href="classPuyoArray.html">PuyoArray</a> &amp;puyo, int score, int next1_1, int next1_2, int next2_1, int next2_2)</td></tr>
+<tr class="memdesc:a9ad073463064148f84f494d0dc430eb9"><td class="mdescLeft">&#160;</td><td class="mdescRight">ゲーム画面全体（盤面、スコア、ネクストぷよ）を描画する  <br /></td></tr>
+<tr class="separator:a9ad073463064148f84f494d0dc430eb9"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a3c04138a5bfe5d72780bb7e82a18e627" id="r_a3c04138a5bfe5d72780bb7e82a18e627"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="puyo_8cpp.html#a3c04138a5bfe5d72780bb7e82a18e627">main</a> (int argc, char **argv)</td></tr>
+<tr class="memdesc:a3c04138a5bfe5d72780bb7e82a18e627"><td class="mdescLeft">&#160;</td><td class="mdescRight">プログラムのエントリーポイント  <br /></td></tr>
+<tr class="separator:a3c04138a5bfe5d72780bb7e82a18e627"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<h2 class="groupheader">マクロ定義詳解</h2>
+<a id="a3ef3658eaf80df856574f6dbdb019911" name="a3ef3658eaf80df856574f6dbdb019911"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a3ef3658eaf80df856574f6dbdb019911">&#9670;&#160;</a></span>GMCLOCK</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define GMCLOCK&#160;&#160;&#160;15000</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>ゲームの進行速度を調整するためのスリープ時間（マイクロ秒） </p>
+
+</div>
+</div>
+<h2 class="groupheader">列挙型詳解</h2>
+<a id="aac7925c5e10dabd92111f04840ea9f92" name="aac7925c5e10dabd92111f04840ea9f92"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aac7925c5e10dabd92111f04840ea9f92">&#9670;&#160;</a></span>puyocolor</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum <a class="el" href="puyo_8cpp.html#aac7925c5e10dabd92111f04840ea9f92">puyocolor</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>ぷよの色を表す列挙型 </p>
+<table class="fieldtable">
+<tr><th colspan="2">列挙値</th></tr><tr><td class="fieldname"><a id="aac7925c5e10dabd92111f04840ea9f92ac157bdf0b85a40d2619cbc8bc1ae5fe2" name="aac7925c5e10dabd92111f04840ea9f92ac157bdf0b85a40d2619cbc8bc1ae5fe2"></a>NONE&#160;</td><td class="fielddoc"><p>なし（空白マス） </p>
+</td></tr>
+<tr><td class="fieldname"><a id="aac7925c5e10dabd92111f04840ea9f92af80f9a890089d211842d59625e561f88" name="aac7925c5e10dabd92111f04840ea9f92af80f9a890089d211842d59625e561f88"></a>RED&#160;</td><td class="fielddoc"><p>赤ぷよ </p>
+</td></tr>
+<tr><td class="fieldname"><a id="aac7925c5e10dabd92111f04840ea9f92a35d6719cb4d7577c031b3d79057a1b79" name="aac7925c5e10dabd92111f04840ea9f92a35d6719cb4d7577c031b3d79057a1b79"></a>BLUE&#160;</td><td class="fielddoc"><p>青ぷよ </p>
+</td></tr>
+<tr><td class="fieldname"><a id="aac7925c5e10dabd92111f04840ea9f92aa60bd322f93178d68184e30e162571ca" name="aac7925c5e10dabd92111f04840ea9f92aa60bd322f93178d68184e30e162571ca"></a>GREEN&#160;</td><td class="fielddoc"><p>緑ぷよ </p>
+</td></tr>
+<tr><td class="fieldname"><a id="aac7925c5e10dabd92111f04840ea9f92ae735a848bf82163a19236ead1c3ef2d2" name="aac7925c5e10dabd92111f04840ea9f92ae735a848bf82163a19236ead1c3ef2d2"></a>YELLOW&#160;</td><td class="fielddoc"><p>黄ぷよ </p>
+</td></tr>
+</table>
+
+</div>
+</div>
+<h2 class="groupheader">関数詳解</h2>
+<a id="a9ad073463064148f84f494d0dc430eb9" name="a9ad073463064148f84f494d0dc430eb9"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a9ad073463064148f84f494d0dc430eb9">&#9670;&#160;</a></span>display()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void display </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classPuyoArray.html">PuyoArray</a> &amp;&#160;</td>
+          <td class="paramname"><em>puyo</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>score</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>next1_1</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>next1_2</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>next2_1</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>next2_2</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>ゲーム画面全体（盤面、スコア、ネクストぷよ）を描画する </p>
+<dl class="params"><dt>引数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">puyo</td><td>描画対象の盤面データ </td></tr>
+    <tr><td class="paramname">score</td><td>現在のスコア </td></tr>
+    <tr><td class="paramname">next1_1</td><td>1つ先のネクストぷよ（軸） </td></tr>
+    <tr><td class="paramname">next1_2</td><td>1つ先のネクストぷよ（子） </td></tr>
+    <tr><td class="paramname">next2_1</td><td>2つ先のネクストぷよ（軸） </td></tr>
+    <tr><td class="paramname">next2_2</td><td>2つ先のネクストぷよ（子） </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="ae92b874f3b20eda49bdd69e82fae8d0d" name="ae92b874f3b20eda49bdd69e82fae8d0d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae92b874f3b20eda49bdd69e82fae8d0d">&#9670;&#160;</a></span>draw_rectangle()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void draw_rectangle </td>
+          <td>(</td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>r1</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>c1</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>r2</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>c2</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>color</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>画面上に矩形（枠線）を描画する </p>
+<dl class="params"><dt>引数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">r1</td><td>開始行 </td></tr>
+    <tr><td class="paramname">c1</td><td>開始列 </td></tr>
+    <tr><td class="paramname">r2</td><td>終了行 </td></tr>
+    <tr><td class="paramname">c2</td><td>終了列 </td></tr>
+    <tr><td class="paramname">color</td><td>描画する色のペア </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="a6a83465b49ffbee197907d81e105c12c" name="a6a83465b49ffbee197907d81e105c12c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6a83465b49ffbee197907d81e105c12c">&#9670;&#160;</a></span>DrawNextPuyo()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void DrawNextPuyo </td>
+          <td>(</td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>r</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>c</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>color</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>ネクストぷよを1マス描画する専用関数 </p>
+<dl class="params"><dt>引数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">r</td><td>描画先の行 </td></tr>
+    <tr><td class="paramname">c</td><td>描画先の列 </td></tr>
+    <tr><td class="paramname">color</td><td>ぷよの色 </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="a3c04138a5bfe5d72780bb7e82a18e627" name="a3c04138a5bfe5d72780bb7e82a18e627"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a3c04138a5bfe5d72780bb7e82a18e627">&#9670;&#160;</a></span>main()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int main </td>
+          <td>(</td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>argc</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">char **&#160;</td>
+          <td class="paramname"><em>argv</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>プログラムのエントリーポイント </p>
+<dl class="params"><dt>引数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">argc</td><td>引数の数 </td></tr>
+    <tr><td class="paramname">argv</td><td>引数の配列 </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>戻り値</dt><dd>終了ステータス </dd></dl>
+
+</div>
+</div>
+</div><!-- contents -->
+<!-- start footer part -->
+<hr class="footer"/><address class="footer"><small>
+構築:&#160;<a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.9.8
+</small></address>
+</body>
+</html>

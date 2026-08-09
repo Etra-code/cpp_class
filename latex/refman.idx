@@ -1,0 +1,106 @@
+\indexentry{ぷよぷよ プログラム仕様書@{ぷよぷよ プログラム仕様書}|hyperpage}{1}
+\indexentry{matrix$<$ T $>$@{matrix$<$ T $>$}|hyperpage}{9}
+\indexentry{matrix$<$ T $>$@{matrix$<$ T $>$}!matrix@{matrix}|hyperpage}{11}
+\indexentry{matrix@{matrix}!matrix$<$ T $>$@{matrix$<$ T $>$}|hyperpage}{11}
+\indexentry{matrix$<$ T $>$@{matrix$<$ T $>$}!matrix@{matrix}|hyperpage}{11}
+\indexentry{matrix@{matrix}!matrix$<$ T $>$@{matrix$<$ T $>$}|hyperpage}{11}
+\indexentry{matrix$<$ T $>$@{matrix$<$ T $>$}!matrix@{matrix}|hyperpage}{11}
+\indexentry{matrix@{matrix}!matrix$<$ T $>$@{matrix$<$ T $>$}|hyperpage}{11}
+\indexentry{matrix$<$ T $>$@{matrix$<$ T $>$}!cols@{cols}|hyperpage}{11}
+\indexentry{cols@{cols}!matrix$<$ T $>$@{matrix$<$ T $>$}|hyperpage}{11}
+\indexentry{matrix$<$ T $>$@{matrix$<$ T $>$}!operator()@{operator()}|hyperpage}{12}
+\indexentry{operator()@{operator()}!matrix$<$ T $>$@{matrix$<$ T $>$}|hyperpage}{12}
+\indexentry{matrix$<$ T $>$@{matrix$<$ T $>$}!operator()@{operator()}|hyperpage}{12}
+\indexentry{operator()@{operator()}!matrix$<$ T $>$@{matrix$<$ T $>$}|hyperpage}{12}
+\indexentry{matrix$<$ T $>$@{matrix$<$ T $>$}!operator=@{operator=}|hyperpage}{12}
+\indexentry{operator=@{operator=}!matrix$<$ T $>$@{matrix$<$ T $>$}|hyperpage}{12}
+\indexentry{matrix$<$ T $>$@{matrix$<$ T $>$}!print@{print}|hyperpage}{12}
+\indexentry{print@{print}!matrix$<$ T $>$@{matrix$<$ T $>$}|hyperpage}{12}
+\indexentry{matrix$<$ T $>$@{matrix$<$ T $>$}!rows@{rows}|hyperpage}{12}
+\indexentry{rows@{rows}!matrix$<$ T $>$@{matrix$<$ T $>$}|hyperpage}{12}
+\indexentry{matrix$<$ T $>$@{matrix$<$ T $>$}!num1@{num1}|hyperpage}{13}
+\indexentry{num1@{num1}!matrix$<$ T $>$@{matrix$<$ T $>$}|hyperpage}{13}
+\indexentry{matrix$<$ T $>$@{matrix$<$ T $>$}!num2@{num2}|hyperpage}{13}
+\indexentry{num2@{num2}!matrix$<$ T $>$@{matrix$<$ T $>$}|hyperpage}{13}
+\indexentry{PuyoArray@{PuyoArray}|hyperpage}{13}
+\indexentry{PuyoArray@{PuyoArray}!base@{base}|hyperpage}{16}
+\indexentry{base@{base}!PuyoArray@{PuyoArray}|hyperpage}{16}
+\indexentry{PuyoArray@{PuyoArray}!PuyoArray@{PuyoArray}|hyperpage}{16}
+\indexentry{PuyoArray@{PuyoArray}!PuyoArray@{PuyoArray}|hyperpage}{16}
+\indexentry{PuyoArray@{PuyoArray}!PuyoArray@{PuyoArray}|hyperpage}{16}
+\indexentry{PuyoArray@{PuyoArray}!PuyoArray@{PuyoArray}|hyperpage}{16}
+\indexentry{PuyoArray@{PuyoArray}!PuyoArray@{PuyoArray}|hyperpage}{16}
+\indexentry{PuyoArray@{PuyoArray}!PuyoArray@{PuyoArray}|hyperpage}{16}
+\indexentry{PuyoArray@{PuyoArray}!count@{count}|hyperpage}{17}
+\indexentry{count@{count}!PuyoArray@{PuyoArray}|hyperpage}{17}
+\indexentry{PuyoArray@{PuyoArray}!ErasePuyo@{ErasePuyo}|hyperpage}{17}
+\indexentry{ErasePuyo@{ErasePuyo}!PuyoArray@{PuyoArray}|hyperpage}{17}
+\indexentry{PuyoArray@{PuyoArray}!ErasePuyo@{ErasePuyo}|hyperpage}{17}
+\indexentry{ErasePuyo@{ErasePuyo}!PuyoArray@{PuyoArray}|hyperpage}{17}
+\indexentry{PuyoArray@{PuyoArray}!GeneratePuyo@{GeneratePuyo}|hyperpage}{17}
+\indexentry{GeneratePuyo@{GeneratePuyo}!PuyoArray@{PuyoArray}|hyperpage}{17}
+\indexentry{PuyoArray@{PuyoArray}!MoveDown@{MoveDown}|hyperpage}{18}
+\indexentry{MoveDown@{MoveDown}!PuyoArray@{PuyoArray}|hyperpage}{18}
+\indexentry{PuyoArray@{PuyoArray}!MoveLandedPuyo@{MoveLandedPuyo}|hyperpage}{18}
+\indexentry{MoveLandedPuyo@{MoveLandedPuyo}!PuyoArray@{PuyoArray}|hyperpage}{18}
+\indexentry{PuyoArray@{PuyoArray}!MoveLeft@{MoveLeft}|hyperpage}{18}
+\indexentry{MoveLeft@{MoveLeft}!PuyoArray@{PuyoArray}|hyperpage}{18}
+\indexentry{PuyoArray@{PuyoArray}!MoveRight@{MoveRight}|hyperpage}{19}
+\indexentry{MoveRight@{MoveRight}!PuyoArray@{PuyoArray}|hyperpage}{19}
+\indexentry{PuyoArray@{PuyoArray}!operator\&\&@{operator\&\&}|hyperpage}{19}
+\indexentry{operator\&\&@{operator\&\&}!PuyoArray@{PuyoArray}|hyperpage}{19}
+\indexentry{PuyoArray@{PuyoArray}!operator=@{operator=}|hyperpage}{19}
+\indexentry{operator=@{operator=}!PuyoArray@{PuyoArray}|hyperpage}{19}
+\indexentry{PuyoArray@{PuyoArray}!operator\texttt{"|}@{operator\texttt{"|}}|hyperpage}{19}
+\indexentry{operator\texttt{"|}@{operator\texttt{"|}}!PuyoArray@{PuyoArray}|hyperpage}{19}
+\indexentry{PuyoArray@{PuyoArray}!Rotate@{Rotate}|hyperpage}{20}
+\indexentry{Rotate@{Rotate}!PuyoArray@{PuyoArray}|hyperpage}{20}
+\indexentry{PuyoArray@{PuyoArray}!puyo\_dir@{puyo\_dir}|hyperpage}{20}
+\indexentry{puyo\_dir@{puyo\_dir}!PuyoArray@{PuyoArray}|hyperpage}{20}
+\indexentry{vector$<$ T $>$@{vector$<$ T $>$}|hyperpage}{20}
+\indexentry{vector$<$ T $>$@{vector$<$ T $>$}!vector@{vector}|hyperpage}{22}
+\indexentry{vector@{vector}!vector$<$ T $>$@{vector$<$ T $>$}|hyperpage}{22}
+\indexentry{vector$<$ T $>$@{vector$<$ T $>$}!vector@{vector}|hyperpage}{22}
+\indexentry{vector@{vector}!vector$<$ T $>$@{vector$<$ T $>$}|hyperpage}{22}
+\indexentry{vector$<$ T $>$@{vector$<$ T $>$}!vector@{vector}|hyperpage}{22}
+\indexentry{vector@{vector}!vector$<$ T $>$@{vector$<$ T $>$}|hyperpage}{22}
+\indexentry{vector$<$ T $>$@{vector$<$ T $>$}!````~vector@{\texorpdfstring{$\sim$}{\string~}vector}|hyperpage}{22}
+\indexentry{````~vector@{\texorpdfstring{$\sim$}{\string~}vector}!vector$<$ T $>$@{vector$<$ T $>$}|hyperpage}{22}
+\indexentry{vector$<$ T $>$@{vector$<$ T $>$}!operator=@{operator=}|hyperpage}{23}
+\indexentry{operator=@{operator=}!vector$<$ T $>$@{vector$<$ T $>$}|hyperpage}{23}
+\indexentry{vector$<$ T $>$@{vector$<$ T $>$}!operator\mbox{[}\mbox{]}@{operator[]}|hyperpage}{23}
+\indexentry{operator\mbox{[}\mbox{]}@{operator[]}!vector$<$ T $>$@{vector$<$ T $>$}|hyperpage}{23}
+\indexentry{vector$<$ T $>$@{vector$<$ T $>$}!operator\mbox{[}\mbox{]}@{operator[]}|hyperpage}{23}
+\indexentry{operator\mbox{[}\mbox{]}@{operator[]}!vector$<$ T $>$@{vector$<$ T $>$}|hyperpage}{23}
+\indexentry{vector$<$ T $>$@{vector$<$ T $>$}!print@{print}|hyperpage}{23}
+\indexentry{print@{print}!vector$<$ T $>$@{vector$<$ T $>$}|hyperpage}{23}
+\indexentry{vector$<$ T $>$@{vector$<$ T $>$}!size@{size}|hyperpage}{24}
+\indexentry{size@{size}!vector$<$ T $>$@{vector$<$ T $>$}|hyperpage}{24}
+\indexentry{vector$<$ T $>$@{vector$<$ T $>$}!num@{num}|hyperpage}{24}
+\indexentry{num@{num}!vector$<$ T $>$@{vector$<$ T $>$}|hyperpage}{24}
+\indexentry{vector$<$ T $>$@{vector$<$ T $>$}!x@{x}|hyperpage}{24}
+\indexentry{x@{x}!vector$<$ T $>$@{vector$<$ T $>$}|hyperpage}{24}
+\indexentry{mainpage.dox@{mainpage.dox}|hyperpage}{25}
+\indexentry{puyo.cpp@{puyo.cpp}|hyperpage}{25}
+\indexentry{puyo.cpp@{puyo.cpp}!GMCLOCK@{GMCLOCK}|hyperpage}{26}
+\indexentry{GMCLOCK@{GMCLOCK}!puyo.cpp@{puyo.cpp}|hyperpage}{26}
+\indexentry{puyo.cpp@{puyo.cpp}!puyocolor@{puyocolor}|hyperpage}{26}
+\indexentry{puyocolor@{puyocolor}!puyo.cpp@{puyo.cpp}|hyperpage}{26}
+\indexentry{NONE@{NONE}!puyo.cpp@{puyo.cpp}|hyperpage}{26}
+\indexentry{puyo.cpp@{puyo.cpp}!NONE@{NONE}|hyperpage}{26}
+\indexentry{RED@{RED}!puyo.cpp@{puyo.cpp}|hyperpage}{26}
+\indexentry{puyo.cpp@{puyo.cpp}!RED@{RED}|hyperpage}{26}
+\indexentry{BLUE@{BLUE}!puyo.cpp@{puyo.cpp}|hyperpage}{26}
+\indexentry{puyo.cpp@{puyo.cpp}!BLUE@{BLUE}|hyperpage}{26}
+\indexentry{GREEN@{GREEN}!puyo.cpp@{puyo.cpp}|hyperpage}{26}
+\indexentry{puyo.cpp@{puyo.cpp}!GREEN@{GREEN}|hyperpage}{26}
+\indexentry{YELLOW@{YELLOW}!puyo.cpp@{puyo.cpp}|hyperpage}{26}
+\indexentry{puyo.cpp@{puyo.cpp}!YELLOW@{YELLOW}|hyperpage}{26}
+\indexentry{puyo.cpp@{puyo.cpp}!display@{display}|hyperpage}{27}
+\indexentry{display@{display}!puyo.cpp@{puyo.cpp}|hyperpage}{27}
+\indexentry{puyo.cpp@{puyo.cpp}!draw\_rectangle@{draw\_rectangle}|hyperpage}{27}
+\indexentry{draw\_rectangle@{draw\_rectangle}!puyo.cpp@{puyo.cpp}|hyperpage}{27}
+\indexentry{puyo.cpp@{puyo.cpp}!DrawNextPuyo@{DrawNextPuyo}|hyperpage}{27}
+\indexentry{DrawNextPuyo@{DrawNextPuyo}!puyo.cpp@{puyo.cpp}|hyperpage}{27}
+\indexentry{puyo.cpp@{puyo.cpp}!main@{main}|hyperpage}{28}
+\indexentry{main@{main}!puyo.cpp@{puyo.cpp}|hyperpage}{28}

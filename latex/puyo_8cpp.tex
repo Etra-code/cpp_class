@@ -1,0 +1,192 @@
+\doxysection{puyo.\+cpp ファイル}
+\hypertarget{puyo_8cpp}{}\label{puyo_8cpp}\index{puyo.cpp@{puyo.cpp}}
+{\ttfamily \#include $<$iostream$>$}\newline
+{\ttfamily \#include $<$curses.\+h$>$}\newline
+{\ttfamily \#include $<$unistd.\+h$>$}\newline
+{\ttfamily \#include $<$cstdlib$>$}\newline
+{\ttfamily \#include $<$ctime$>$}\newline
+{\ttfamily \#include $<$sys/prctl.\+h$>$}\newline
+{\ttfamily \#include $<$algorithm$>$}\newline
+puyo.\+cpp の依存先関係図\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{puyo_8cpp__incl}
+\end{center}
+\end{figure}
+\doxysubsubsection*{クラス}
+\begin{DoxyCompactItemize}
+\item 
+class \mbox{\hyperlink{classvector}{vector$<$ T $>$}}
+\begin{DoxyCompactList}\small\item\em 1次元の動的配列を管理する基底クラス \end{DoxyCompactList}\item 
+class \mbox{\hyperlink{classmatrix}{matrix$<$ T $>$}}
+\begin{DoxyCompactList}\small\item\em 2次元配列を管理するクラス \end{DoxyCompactList}\item 
+class \mbox{\hyperlink{classPuyoArray}{Puyo\+Array}}
+\begin{DoxyCompactList}\small\item\em ぷよぷよの盤面管理およびゲームロジックを担当するクラス \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsection*{マクロ定義}
+\begin{DoxyCompactItemize}
+\item 
+\#define \mbox{\hyperlink{puyo_8cpp_a3ef3658eaf80df856574f6dbdb019911}{GMCLOCK}}~15000
+\begin{DoxyCompactList}\small\item\em ゲームの進行速度を調整するためのスリープ時間（マイクロ秒） \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsection*{列挙型}
+\begin{DoxyCompactItemize}
+\item 
+enum \mbox{\hyperlink{puyo_8cpp_aac7925c5e10dabd92111f04840ea9f92}{puyocolor}} \{ \newline
+\mbox{\hyperlink{puyo_8cpp_aac7925c5e10dabd92111f04840ea9f92ac157bdf0b85a40d2619cbc8bc1ae5fe2}{NONE}} = 0
+, \mbox{\hyperlink{puyo_8cpp_aac7925c5e10dabd92111f04840ea9f92af80f9a890089d211842d59625e561f88}{RED}}
+, \mbox{\hyperlink{puyo_8cpp_aac7925c5e10dabd92111f04840ea9f92a35d6719cb4d7577c031b3d79057a1b79}{BLUE}}
+, \mbox{\hyperlink{puyo_8cpp_aac7925c5e10dabd92111f04840ea9f92aa60bd322f93178d68184e30e162571ca}{GREEN}}
+, \newline
+\mbox{\hyperlink{puyo_8cpp_aac7925c5e10dabd92111f04840ea9f92ae735a848bf82163a19236ead1c3ef2d2}{YELLOW}}
+ \}
+\begin{DoxyCompactList}\small\item\em ぷよの色を表す列挙型 \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsection*{関数}
+\begin{DoxyCompactItemize}
+\item 
+void \mbox{\hyperlink{puyo_8cpp_ae92b874f3b20eda49bdd69e82fae8d0d}{draw\+\_\+rectangle}} (int r1, int c1, int r2, int c2, int color)
+\begin{DoxyCompactList}\small\item\em 画面上に矩形（枠線）を描画する \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{puyo_8cpp_a6a83465b49ffbee197907d81e105c12c}{Draw\+Next\+Puyo}} (int r, int c, int color)
+\begin{DoxyCompactList}\small\item\em ネクストぷよを1マス描画する専用関数 \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{puyo_8cpp_a9ad073463064148f84f494d0dc430eb9}{display}} (const \mbox{\hyperlink{classPuyoArray}{Puyo\+Array}} \&puyo, int score, int next1\+\_\+1, int next1\+\_\+2, int next2\+\_\+1, int next2\+\_\+2)
+\begin{DoxyCompactList}\small\item\em ゲーム画面全体（盤面、スコア、ネクストぷよ）を描画する \end{DoxyCompactList}\item 
+int \mbox{\hyperlink{puyo_8cpp_a3c04138a5bfe5d72780bb7e82a18e627}{main}} (int argc, char \texorpdfstring{$\ast$}{*}\texorpdfstring{$\ast$}{*}argv)
+\begin{DoxyCompactList}\small\item\em プログラムのエントリーポイント \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{マクロ定義詳解}
+\Hypertarget{puyo_8cpp_a3ef3658eaf80df856574f6dbdb019911}\label{puyo_8cpp_a3ef3658eaf80df856574f6dbdb019911} 
+\index{puyo.cpp@{puyo.cpp}!GMCLOCK@{GMCLOCK}}
+\index{GMCLOCK@{GMCLOCK}!puyo.cpp@{puyo.cpp}}
+\doxysubsubsection{\texorpdfstring{GMCLOCK}{GMCLOCK}}
+{\footnotesize\ttfamily \#define GMCLOCK~15000}
+
+
+
+ゲームの進行速度を調整するためのスリープ時間（マイクロ秒） 
+
+
+
+\doxysubsection{列挙型詳解}
+\Hypertarget{puyo_8cpp_aac7925c5e10dabd92111f04840ea9f92}\label{puyo_8cpp_aac7925c5e10dabd92111f04840ea9f92} 
+\index{puyo.cpp@{puyo.cpp}!puyocolor@{puyocolor}}
+\index{puyocolor@{puyocolor}!puyo.cpp@{puyo.cpp}}
+\doxysubsubsection{\texorpdfstring{puyocolor}{puyocolor}}
+{\footnotesize\ttfamily enum \mbox{\hyperlink{puyo_8cpp_aac7925c5e10dabd92111f04840ea9f92}{puyocolor}}}
+
+
+
+ぷよの色を表す列挙型 
+
+\begin{DoxyEnumFields}{列挙値}
+\raisebox{\heightof{T}}[0pt][0pt]{\index{NONE@{NONE}!puyo.cpp@{puyo.cpp}}\index{puyo.cpp@{puyo.cpp}!NONE@{NONE}}}\Hypertarget{puyo_8cpp_aac7925c5e10dabd92111f04840ea9f92ac157bdf0b85a40d2619cbc8bc1ae5fe2}\label{puyo_8cpp_aac7925c5e10dabd92111f04840ea9f92ac157bdf0b85a40d2619cbc8bc1ae5fe2} 
+NONE&なし（空白マス） \\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{RED@{RED}!puyo.cpp@{puyo.cpp}}\index{puyo.cpp@{puyo.cpp}!RED@{RED}}}\Hypertarget{puyo_8cpp_aac7925c5e10dabd92111f04840ea9f92af80f9a890089d211842d59625e561f88}\label{puyo_8cpp_aac7925c5e10dabd92111f04840ea9f92af80f9a890089d211842d59625e561f88} 
+RED&赤ぷよ \\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{BLUE@{BLUE}!puyo.cpp@{puyo.cpp}}\index{puyo.cpp@{puyo.cpp}!BLUE@{BLUE}}}\Hypertarget{puyo_8cpp_aac7925c5e10dabd92111f04840ea9f92a35d6719cb4d7577c031b3d79057a1b79}\label{puyo_8cpp_aac7925c5e10dabd92111f04840ea9f92a35d6719cb4d7577c031b3d79057a1b79} 
+BLUE&青ぷよ \\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{GREEN@{GREEN}!puyo.cpp@{puyo.cpp}}\index{puyo.cpp@{puyo.cpp}!GREEN@{GREEN}}}\Hypertarget{puyo_8cpp_aac7925c5e10dabd92111f04840ea9f92aa60bd322f93178d68184e30e162571ca}\label{puyo_8cpp_aac7925c5e10dabd92111f04840ea9f92aa60bd322f93178d68184e30e162571ca} 
+GREEN&緑ぷよ \\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{YELLOW@{YELLOW}!puyo.cpp@{puyo.cpp}}\index{puyo.cpp@{puyo.cpp}!YELLOW@{YELLOW}}}\Hypertarget{puyo_8cpp_aac7925c5e10dabd92111f04840ea9f92ae735a848bf82163a19236ead1c3ef2d2}\label{puyo_8cpp_aac7925c5e10dabd92111f04840ea9f92ae735a848bf82163a19236ead1c3ef2d2} 
+YELLOW&黄ぷよ \\
+\hline
+
+\end{DoxyEnumFields}
+
+
+\doxysubsection{関数詳解}
+\Hypertarget{puyo_8cpp_a9ad073463064148f84f494d0dc430eb9}\label{puyo_8cpp_a9ad073463064148f84f494d0dc430eb9} 
+\index{puyo.cpp@{puyo.cpp}!display@{display}}
+\index{display@{display}!puyo.cpp@{puyo.cpp}}
+\doxysubsubsection{\texorpdfstring{display()}{display()}}
+{\footnotesize\ttfamily void display (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{classPuyoArray}{Puyo\+Array}} \&}]{puyo,  }\item[{int}]{score,  }\item[{int}]{next1\+\_\+1,  }\item[{int}]{next1\+\_\+2,  }\item[{int}]{next2\+\_\+1,  }\item[{int}]{next2\+\_\+2 }\end{DoxyParamCaption})}
+
+
+
+ゲーム画面全体（盤面、スコア、ネクストぷよ）を描画する 
+
+
+\begin{DoxyParams}{引数}
+{\em puyo} & 描画対象の盤面データ \\
+\hline
+{\em score} & 現在のスコア \\
+\hline
+{\em next1\+\_\+1} & 1つ先のネクストぷよ（軸） \\
+\hline
+{\em next1\+\_\+2} & 1つ先のネクストぷよ（子） \\
+\hline
+{\em next2\+\_\+1} & 2つ先のネクストぷよ（軸） \\
+\hline
+{\em next2\+\_\+2} & 2つ先のネクストぷよ（子） \\
+\hline
+\end{DoxyParams}
+\Hypertarget{puyo_8cpp_ae92b874f3b20eda49bdd69e82fae8d0d}\label{puyo_8cpp_ae92b874f3b20eda49bdd69e82fae8d0d} 
+\index{puyo.cpp@{puyo.cpp}!draw\_rectangle@{draw\_rectangle}}
+\index{draw\_rectangle@{draw\_rectangle}!puyo.cpp@{puyo.cpp}}
+\doxysubsubsection{\texorpdfstring{draw\_rectangle()}{draw\_rectangle()}}
+{\footnotesize\ttfamily void draw\+\_\+rectangle (\begin{DoxyParamCaption}\item[{int}]{r1,  }\item[{int}]{c1,  }\item[{int}]{r2,  }\item[{int}]{c2,  }\item[{int}]{color }\end{DoxyParamCaption})}
+
+
+
+画面上に矩形（枠線）を描画する 
+
+
+\begin{DoxyParams}{引数}
+{\em r1} & 開始行 \\
+\hline
+{\em c1} & 開始列 \\
+\hline
+{\em r2} & 終了行 \\
+\hline
+{\em c2} & 終了列 \\
+\hline
+{\em color} & 描画する色のペア \\
+\hline
+\end{DoxyParams}
+\Hypertarget{puyo_8cpp_a6a83465b49ffbee197907d81e105c12c}\label{puyo_8cpp_a6a83465b49ffbee197907d81e105c12c} 
+\index{puyo.cpp@{puyo.cpp}!DrawNextPuyo@{DrawNextPuyo}}
+\index{DrawNextPuyo@{DrawNextPuyo}!puyo.cpp@{puyo.cpp}}
+\doxysubsubsection{\texorpdfstring{DrawNextPuyo()}{DrawNextPuyo()}}
+{\footnotesize\ttfamily void Draw\+Next\+Puyo (\begin{DoxyParamCaption}\item[{int}]{r,  }\item[{int}]{c,  }\item[{int}]{color }\end{DoxyParamCaption})}
+
+
+
+ネクストぷよを1マス描画する専用関数 
+
+
+\begin{DoxyParams}{引数}
+{\em r} & 描画先の行 \\
+\hline
+{\em c} & 描画先の列 \\
+\hline
+{\em color} & ぷよの色 \\
+\hline
+\end{DoxyParams}
+\Hypertarget{puyo_8cpp_a3c04138a5bfe5d72780bb7e82a18e627}\label{puyo_8cpp_a3c04138a5bfe5d72780bb7e82a18e627} 
+\index{puyo.cpp@{puyo.cpp}!main@{main}}
+\index{main@{main}!puyo.cpp@{puyo.cpp}}
+\doxysubsubsection{\texorpdfstring{main()}{main()}}
+{\footnotesize\ttfamily int main (\begin{DoxyParamCaption}\item[{int}]{argc,  }\item[{char \texorpdfstring{$\ast$}{*}\texorpdfstring{$\ast$}{*}}]{argv }\end{DoxyParamCaption})}
+
+
+
+プログラムのエントリーポイント 
+
+
+\begin{DoxyParams}{引数}
+{\em argc} & 引数の数 \\
+\hline
+{\em argv} & 引数の配列 \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{戻り値}
+終了ステータス 
+\end{DoxyReturn}

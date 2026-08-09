@@ -1,0 +1,385 @@
+\doxysection{Puyo\+Array クラス}
+\hypertarget{classPuyoArray}{}\label{classPuyoArray}\index{PuyoArray@{PuyoArray}}
+
+
+ぷよぷよの盤面管理およびゲームロジックを担当するクラス  
+
+
+
+
+Puyo\+Array の継承関係図
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=164pt]{classPuyoArray__inherit__graph}
+\end{center}
+\end{figure}
+
+
+Puyo\+Array 連携図
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=164pt]{classPuyoArray__coll__graph}
+\end{center}
+\end{figure}
+\doxysubsubsection*{公開型}
+\begin{DoxyCompactItemize}
+\item 
+typedef \mbox{\hyperlink{classmatrix}{matrix}}$<$ int $>$ \mbox{\hyperlink{classPuyoArray_a5c22a2c4b33ab1c06a7971f628079248}{base}}
+\end{DoxyCompactItemize}
+\doxysubsubsection*{公開メンバ関数}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{classPuyoArray_a8ccced2782554c853845ca7930e7cc1f}{Puyo\+Array}} ()
+\begin{DoxyCompactList}\small\item\em デフォルトコンストラクタ \end{DoxyCompactList}\item 
+\mbox{\hyperlink{classPuyoArray_a5d667e63f401cb21e237c90c5dcd0a72}{Puyo\+Array}} (int \mbox{\hyperlink{classmatrix_ae26faeac77afd3958a7c1aebc6118d63}{rows}}, int \mbox{\hyperlink{classmatrix_a11844aedfea330e3481f2f03cfcfe437}{cols}})
+\begin{DoxyCompactList}\small\item\em 盤面サイズを指定して初期化するコンストラクタ \end{DoxyCompactList}\item 
+\mbox{\hyperlink{classPuyoArray_af0ebf15afd8ff378c4723a866dab1fda}{Puyo\+Array}} (const \mbox{\hyperlink{classPuyoArray}{Puyo\+Array}} \&puyo)
+\begin{DoxyCompactList}\small\item\em コピーコンストラクタ \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classPuyoArray_a3944281c1ef4dc82d419fb65d9c003a5}{operator=}} (const \mbox{\hyperlink{classPuyoArray}{Puyo\+Array}} \&puyo)
+\item 
+bool \mbox{\hyperlink{classPuyoArray_a1a3b36c3bc30bcf22b8fc299df8808b2}{operator\&\&}} (const \mbox{\hyperlink{classPuyoArray}{Puyo\+Array}} \&puyo) const
+\begin{DoxyCompactList}\small\item\em 2つの盤面でぷよが重なっているか判定する \end{DoxyCompactList}\item 
+const \mbox{\hyperlink{classPuyoArray}{Puyo\+Array}} \mbox{\hyperlink{classPuyoArray_af25c827c5239c199b846096abd3ad58a}{operator\texorpdfstring{$\vert$}{|}}} (const \mbox{\hyperlink{classPuyoArray}{Puyo\+Array}} \&puyo) const
+\begin{DoxyCompactList}\small\item\em 2つの盤面を合成した新しい盤面を生成する \end{DoxyCompactList}\item 
+int \mbox{\hyperlink{classPuyoArray_a4d72e7230a43e08af97bdfc4cf3f10d8}{count}} () const
+\begin{DoxyCompactList}\small\item\em 盤面上のぷよの総数を計算する \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classPuyoArray_a50213a5c560291bcff41d10bb6110972}{Generate\+Puyo}} (int color1, int color2)
+\begin{DoxyCompactList}\small\item\em 指定した色のぷよを盤面上部に生成する \end{DoxyCompactList}\item 
+int \mbox{\hyperlink{classPuyoArray_ac160dbf1f835760101e6015c7a020e15}{Move\+Landed\+Puyo}} (\mbox{\hyperlink{classPuyoArray}{Puyo\+Array}} \&stack)
+\begin{DoxyCompactList}\small\item\em 落下中のぷよが着地したか判定し、着地済み盤面へ固定する \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classPuyoArray_a7fec59e355e17587bee9592fec53b8f4}{Move\+Left}} (const \mbox{\hyperlink{classPuyoArray}{Puyo\+Array}} \&stack)
+\begin{DoxyCompactList}\small\item\em ぷよを左へ移動する \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classPuyoArray_a74796f8952b57232d9a423f2dafc7b2b}{Move\+Right}} (const \mbox{\hyperlink{classPuyoArray}{Puyo\+Array}} \&stack)
+\begin{DoxyCompactList}\small\item\em ぷよを右へ移動する \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classPuyoArray_ae56b0a69381b06c1a1ea0a775a9928e1}{Move\+Down}} (const \mbox{\hyperlink{classPuyoArray}{Puyo\+Array}} \&stack)
+\begin{DoxyCompactList}\small\item\em ぷよを下へ移動する \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classPuyoArray_a076e82138ada60e5946869ccba23f032}{Rotate}} (const \mbox{\hyperlink{classPuyoArray}{Puyo\+Array}} \&stack, bool clockwise)
+\begin{DoxyCompactList}\small\item\em ぷよを回転させる \end{DoxyCompactList}\item 
+int \mbox{\hyperlink{classPuyoArray_a06bf124ad72e7d3ef4f3aff931051525}{Erase\+Puyo}} (\mbox{\hyperlink{classPuyoArray}{Puyo\+Array}} \&erased)
+\begin{DoxyCompactList}\small\item\em 4つ以上連結したぷよを探索して消去する \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classPuyoArray_a6b756c854a1607bb6792d72c94fa10ef}{Erase\+Puyo}} (\mbox{\hyperlink{classPuyoArray}{Puyo\+Array}} \&erased, int r, int c, int \mbox{\hyperlink{puyo_8cpp_aac7925c5e10dabd92111f04840ea9f92}{puyocolor}})
+\begin{DoxyCompactList}\small\item\em 再帰的に連結をたどってぷよを消去するヘルパー関数 \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsection*{基底クラス \mbox{\hyperlink{classmatrix}{matrix$<$ int $>$}} に属する継承公開メンバ関数}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{classmatrix_a5bbbb47321f32b546b272239ab6c007b}{matrix}} ()
+\begin{DoxyCompactList}\small\item\em デフォルトコンストラクタ \end{DoxyCompactList}\item 
+\mbox{\hyperlink{classmatrix_ab7126cbd57c597bd868cce9b0e9de2f8}{matrix}} (int r, int c)
+\begin{DoxyCompactList}\small\item\em 行数と列数を指定して初期化するコンストラクタ \end{DoxyCompactList}\item 
+\mbox{\hyperlink{classmatrix_a79de0f59098cc3b57cf1909a18ae1d44}{matrix}} (const \mbox{\hyperlink{classmatrix}{matrix}} \&m)
+\begin{DoxyCompactList}\small\item\em コピーコンストラクタ \end{DoxyCompactList}\item 
+\mbox{\hyperlink{classmatrix}{matrix}} \& \mbox{\hyperlink{classmatrix_a716555ee6844cc27390f90333358a18c}{operator=}} (const \mbox{\hyperlink{classmatrix}{matrix}} \&m)
+\item 
+int \mbox{\hyperlink{classmatrix_ae26faeac77afd3958a7c1aebc6118d63}{rows}} () const
+\begin{DoxyCompactList}\small\item\em 行数を取得する \end{DoxyCompactList}\item 
+int \mbox{\hyperlink{classmatrix_a11844aedfea330e3481f2f03cfcfe437}{cols}} () const
+\begin{DoxyCompactList}\small\item\em 列数を取得する \end{DoxyCompactList}\item 
+int \& \mbox{\hyperlink{classmatrix_a2b7efa0d7cdf263a8d196db4ec6f2ff3}{operator()}} (int r, int c)
+\begin{DoxyCompactList}\small\item\em 2次元配列要素へのアクセス演算子 \end{DoxyCompactList}\item 
+const int \& \mbox{\hyperlink{classmatrix_a0b5634394b22dc3ee831c84dd1a85a4b}{operator()}} (int r, int c) const
+\item 
+void \mbox{\hyperlink{classmatrix_a9cd56b51f0cec4676d1ab80f3b08ae69}{print}} () const override
+\end{DoxyCompactItemize}
+\doxysubsection*{基底クラス \mbox{\hyperlink{classvector}{vector$<$ T $>$}} に属する継承公開メンバ関数}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{classvector_a00d237f22fd5eb1aa9a536993e82e54f}{vector}} ()
+\begin{DoxyCompactList}\small\item\em デフォルトコンストラクタ \end{DoxyCompactList}\item 
+\mbox{\hyperlink{classvector_a00254783685a8a822eb11f3882f83169}{vector}} (int n)
+\begin{DoxyCompactList}\small\item\em 要素数を指定して初期化するコンストラクタ \end{DoxyCompactList}\item 
+\mbox{\hyperlink{classvector_ac636edc485bffa973b50b8bdfb1cc9cb}{vector}} (const \mbox{\hyperlink{classvector}{vector}} \&v)
+\begin{DoxyCompactList}\small\item\em コピーコンストラクタ \end{DoxyCompactList}\item 
+virtual \mbox{\hyperlink{classvector_a4ea9eb826da9d46630a34d196f8b457c}{\texorpdfstring{$\sim$}{\string~}vector}} ()
+\begin{DoxyCompactList}\small\item\em デストラクタ \end{DoxyCompactList}\item 
+\mbox{\hyperlink{classvector}{vector}} \& \mbox{\hyperlink{classvector_a275c3bb8f9b3263b607f02789e793a25}{operator=}} (const \mbox{\hyperlink{classvector}{vector}} \&v)
+\begin{DoxyCompactList}\small\item\em 代入演算子 \end{DoxyCompactList}\item 
+int \mbox{\hyperlink{classvector_a11d1d386b9a39207a606f6bff1ff5b1e}{size}} () const
+\begin{DoxyCompactList}\small\item\em 配列の要素数を取得する \end{DoxyCompactList}\item 
+T \& \mbox{\hyperlink{classvector_ada1d472523a9fb3aef4e75c8137cf541}{operator\mbox{[}$\,$\mbox{]}}} (int index)
+\begin{DoxyCompactList}\small\item\em 配列要素へのアクセス演算子 \end{DoxyCompactList}\item 
+const T \& \mbox{\hyperlink{classvector_aa21d7ada8ca3095eb6555afd985ee537}{operator\mbox{[}$\,$\mbox{]}}} (int index) const
+\end{DoxyCompactItemize}
+\doxysubsubsection*{公開変数類}
+\begin{DoxyCompactItemize}
+\item 
+int \mbox{\hyperlink{classPuyoArray_ac966bc0fdb924e7284710996cf5f6381}{puyo\+\_\+dir}}
+\end{DoxyCompactItemize}
+\doxysubsubsection*{その他の継承メンバ}
+\doxysubsection*{基底クラス \mbox{\hyperlink{classmatrix}{matrix$<$ int $>$}} に属する継承限定公開変数類}
+\begin{DoxyCompactItemize}
+\item 
+int \mbox{\hyperlink{classmatrix_ad705a58ca03670c6d9380f515384f5da}{num1}}
+\item 
+int \mbox{\hyperlink{classmatrix_a6007b414154919b67f11a74b1f3ecf76}{num2}}
+\end{DoxyCompactItemize}
+\doxysubsection*{基底クラス \mbox{\hyperlink{classvector}{vector$<$ T $>$}} に属する継承限定公開変数類}
+\begin{DoxyCompactItemize}
+\item 
+int \mbox{\hyperlink{classvector_a63c07ea5da5b8ae039959deb93b99d8a}{num}}
+\item 
+T \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{classvector_ae3f294e4ca47765d383dd23a06ccaf39}{x}}
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{詳解}
+ぷよぷよの盤面管理およびゲームロジックを担当するクラス 
+
+\doxysubsection{型定義メンバ詳解}
+\Hypertarget{classPuyoArray_a5c22a2c4b33ab1c06a7971f628079248}\label{classPuyoArray_a5c22a2c4b33ab1c06a7971f628079248} 
+\index{PuyoArray@{PuyoArray}!base@{base}}
+\index{base@{base}!PuyoArray@{PuyoArray}}
+\doxysubsubsection{\texorpdfstring{base}{base}}
+{\footnotesize\ttfamily typedef \mbox{\hyperlink{classmatrix}{matrix}}$<$int$>$ \mbox{\hyperlink{classPuyoArray_a5c22a2c4b33ab1c06a7971f628079248}{Puyo\+Array\+::base}}}
+
+
+
+\doxysubsection{構築子と解体子}
+\Hypertarget{classPuyoArray_a8ccced2782554c853845ca7930e7cc1f}\label{classPuyoArray_a8ccced2782554c853845ca7930e7cc1f} 
+\index{PuyoArray@{PuyoArray}!PuyoArray@{PuyoArray}}
+\index{PuyoArray@{PuyoArray}!PuyoArray@{PuyoArray}}
+\doxysubsubsection{\texorpdfstring{PuyoArray()}{PuyoArray()}\hspace{0.1cm}{\footnotesize\ttfamily [1/3]}}
+{\footnotesize\ttfamily Puyo\+Array\+::\+Puyo\+Array (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+デフォルトコンストラクタ 
+
+\Hypertarget{classPuyoArray_a5d667e63f401cb21e237c90c5dcd0a72}\label{classPuyoArray_a5d667e63f401cb21e237c90c5dcd0a72} 
+\index{PuyoArray@{PuyoArray}!PuyoArray@{PuyoArray}}
+\index{PuyoArray@{PuyoArray}!PuyoArray@{PuyoArray}}
+\doxysubsubsection{\texorpdfstring{PuyoArray()}{PuyoArray()}\hspace{0.1cm}{\footnotesize\ttfamily [2/3]}}
+{\footnotesize\ttfamily Puyo\+Array\+::\+Puyo\+Array (\begin{DoxyParamCaption}\item[{int}]{rows,  }\item[{int}]{cols }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+盤面サイズを指定して初期化するコンストラクタ 
+
+
+\begin{DoxyParams}{引数}
+{\em rows} & 行数 \\
+\hline
+{\em cols} & 列数 \\
+\hline
+\end{DoxyParams}
+\Hypertarget{classPuyoArray_af0ebf15afd8ff378c4723a866dab1fda}\label{classPuyoArray_af0ebf15afd8ff378c4723a866dab1fda} 
+\index{PuyoArray@{PuyoArray}!PuyoArray@{PuyoArray}}
+\index{PuyoArray@{PuyoArray}!PuyoArray@{PuyoArray}}
+\doxysubsubsection{\texorpdfstring{PuyoArray()}{PuyoArray()}\hspace{0.1cm}{\footnotesize\ttfamily [3/3]}}
+{\footnotesize\ttfamily Puyo\+Array\+::\+Puyo\+Array (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{classPuyoArray}{Puyo\+Array}} \&}]{puyo }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+コピーコンストラクタ 
+
+
+
+\doxysubsection{関数詳解}
+\Hypertarget{classPuyoArray_a4d72e7230a43e08af97bdfc4cf3f10d8}\label{classPuyoArray_a4d72e7230a43e08af97bdfc4cf3f10d8} 
+\index{PuyoArray@{PuyoArray}!count@{count}}
+\index{count@{count}!PuyoArray@{PuyoArray}}
+\doxysubsubsection{\texorpdfstring{count()}{count()}}
+{\footnotesize\ttfamily int Puyo\+Array\+::count (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+盤面上のぷよの総数を計算する 
+
+\begin{DoxyReturn}{戻り値}
+存在するぷよの数 
+\end{DoxyReturn}
+\Hypertarget{classPuyoArray_a06bf124ad72e7d3ef4f3aff931051525}\label{classPuyoArray_a06bf124ad72e7d3ef4f3aff931051525} 
+\index{PuyoArray@{PuyoArray}!ErasePuyo@{ErasePuyo}}
+\index{ErasePuyo@{ErasePuyo}!PuyoArray@{PuyoArray}}
+\doxysubsubsection{\texorpdfstring{ErasePuyo()}{ErasePuyo()}\hspace{0.1cm}{\footnotesize\ttfamily [1/2]}}
+{\footnotesize\ttfamily int Puyo\+Array\+::\+Erase\+Puyo (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{classPuyoArray}{Puyo\+Array}} \&}]{erased }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+4つ以上連結したぷよを探索して消去する 
+
+
+\begin{DoxyParams}{引数}
+{\em erased} & 消去されたぷよの情報を格納する配列 \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{戻り値}
+消去したぷよの総数 
+\end{DoxyReturn}
+\Hypertarget{classPuyoArray_a6b756c854a1607bb6792d72c94fa10ef}\label{classPuyoArray_a6b756c854a1607bb6792d72c94fa10ef} 
+\index{PuyoArray@{PuyoArray}!ErasePuyo@{ErasePuyo}}
+\index{ErasePuyo@{ErasePuyo}!PuyoArray@{PuyoArray}}
+\doxysubsubsection{\texorpdfstring{ErasePuyo()}{ErasePuyo()}\hspace{0.1cm}{\footnotesize\ttfamily [2/2]}}
+{\footnotesize\ttfamily void Puyo\+Array\+::\+Erase\+Puyo (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{classPuyoArray}{Puyo\+Array}} \&}]{erased,  }\item[{int}]{r,  }\item[{int}]{c,  }\item[{int}]{puyocolor }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+再帰的に連結をたどってぷよを消去するヘルパー関数 
+
+
+\begin{DoxyParams}{引数}
+{\em erased} & 消去されたぷよを格納する配列 \\
+\hline
+{\em r} & 行インデックス \\
+\hline
+{\em c} & 列インデックス \\
+\hline
+{\em puyocolor} & 対象のぷよの色 \\
+\hline
+\end{DoxyParams}
+\Hypertarget{classPuyoArray_a50213a5c560291bcff41d10bb6110972}\label{classPuyoArray_a50213a5c560291bcff41d10bb6110972} 
+\index{PuyoArray@{PuyoArray}!GeneratePuyo@{GeneratePuyo}}
+\index{GeneratePuyo@{GeneratePuyo}!PuyoArray@{PuyoArray}}
+\doxysubsubsection{\texorpdfstring{GeneratePuyo()}{GeneratePuyo()}}
+{\footnotesize\ttfamily void Puyo\+Array\+::\+Generate\+Puyo (\begin{DoxyParamCaption}\item[{int}]{color1,  }\item[{int}]{color2 }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+指定した色のぷよを盤面上部に生成する 
+
+
+\begin{DoxyParams}{引数}
+{\em color1} & 軸となるぷよの色 \\
+\hline
+{\em color2} & 回転する側のぷよの色 \\
+\hline
+\end{DoxyParams}
+\Hypertarget{classPuyoArray_ae56b0a69381b06c1a1ea0a775a9928e1}\label{classPuyoArray_ae56b0a69381b06c1a1ea0a775a9928e1} 
+\index{PuyoArray@{PuyoArray}!MoveDown@{MoveDown}}
+\index{MoveDown@{MoveDown}!PuyoArray@{PuyoArray}}
+\doxysubsubsection{\texorpdfstring{MoveDown()}{MoveDown()}}
+{\footnotesize\ttfamily void Puyo\+Array\+::\+Move\+Down (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{classPuyoArray}{Puyo\+Array}} \&}]{stack }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+ぷよを下へ移動する 
+
+
+\begin{DoxyParams}{引数}
+{\em stack} & 着地済み盤面（重なり・衝突判定用） \\
+\hline
+\end{DoxyParams}
+\Hypertarget{classPuyoArray_ac160dbf1f835760101e6015c7a020e15}\label{classPuyoArray_ac160dbf1f835760101e6015c7a020e15} 
+\index{PuyoArray@{PuyoArray}!MoveLandedPuyo@{MoveLandedPuyo}}
+\index{MoveLandedPuyo@{MoveLandedPuyo}!PuyoArray@{PuyoArray}}
+\doxysubsubsection{\texorpdfstring{MoveLandedPuyo()}{MoveLandedPuyo()}}
+{\footnotesize\ttfamily int Puyo\+Array\+::\+Move\+Landed\+Puyo (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{classPuyoArray}{Puyo\+Array}} \&}]{stack }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+落下中のぷよが着地したか判定し、着地済み盤面へ固定する 
+
+
+\begin{DoxyParams}{引数}
+{\em stack} & 着地済みぷよの盤面 \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{戻り値}
+着地したぷよの数 
+\end{DoxyReturn}
+\Hypertarget{classPuyoArray_a7fec59e355e17587bee9592fec53b8f4}\label{classPuyoArray_a7fec59e355e17587bee9592fec53b8f4} 
+\index{PuyoArray@{PuyoArray}!MoveLeft@{MoveLeft}}
+\index{MoveLeft@{MoveLeft}!PuyoArray@{PuyoArray}}
+\doxysubsubsection{\texorpdfstring{MoveLeft()}{MoveLeft()}}
+{\footnotesize\ttfamily void Puyo\+Array\+::\+Move\+Left (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{classPuyoArray}{Puyo\+Array}} \&}]{stack }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+ぷよを左へ移動する 
+
+
+\begin{DoxyParams}{引数}
+{\em stack} & 着地済み盤面（重なり・衝突判定用） \\
+\hline
+\end{DoxyParams}
+\Hypertarget{classPuyoArray_a74796f8952b57232d9a423f2dafc7b2b}\label{classPuyoArray_a74796f8952b57232d9a423f2dafc7b2b} 
+\index{PuyoArray@{PuyoArray}!MoveRight@{MoveRight}}
+\index{MoveRight@{MoveRight}!PuyoArray@{PuyoArray}}
+\doxysubsubsection{\texorpdfstring{MoveRight()}{MoveRight()}}
+{\footnotesize\ttfamily void Puyo\+Array\+::\+Move\+Right (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{classPuyoArray}{Puyo\+Array}} \&}]{stack }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+ぷよを右へ移動する 
+
+
+\begin{DoxyParams}{引数}
+{\em stack} & 着地済み盤面（重なり・衝突判定用） \\
+\hline
+\end{DoxyParams}
+\Hypertarget{classPuyoArray_a1a3b36c3bc30bcf22b8fc299df8808b2}\label{classPuyoArray_a1a3b36c3bc30bcf22b8fc299df8808b2} 
+\index{PuyoArray@{PuyoArray}!operator\&\&@{operator\&\&}}
+\index{operator\&\&@{operator\&\&}!PuyoArray@{PuyoArray}}
+\doxysubsubsection{\texorpdfstring{operator\&\&()}{operator\&\&()}}
+{\footnotesize\ttfamily bool Puyo\+Array\+::operator\&\& (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{classPuyoArray}{Puyo\+Array}} \&}]{puyo }\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+2つの盤面でぷよが重なっているか判定する 
+
+
+\begin{DoxyParams}{引数}
+{\em puyo} & 比較対象の\+Puyo\+Arrayオブジェクト \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{戻り値}
+重なりがある場合はtrue、ない場合はfalse 
+\end{DoxyReturn}
+\Hypertarget{classPuyoArray_a3944281c1ef4dc82d419fb65d9c003a5}\label{classPuyoArray_a3944281c1ef4dc82d419fb65d9c003a5} 
+\index{PuyoArray@{PuyoArray}!operator=@{operator=}}
+\index{operator=@{operator=}!PuyoArray@{PuyoArray}}
+\doxysubsubsection{\texorpdfstring{operator=()}{operator=()}}
+{\footnotesize\ttfamily void Puyo\+Array\+::operator= (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{classPuyoArray}{Puyo\+Array}} \&}]{puyo }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+\Hypertarget{classPuyoArray_af25c827c5239c199b846096abd3ad58a}\label{classPuyoArray_af25c827c5239c199b846096abd3ad58a} 
+\index{PuyoArray@{PuyoArray}!operator\texttt{"|}@{operator\texttt{"|}}}
+\index{operator\texttt{"|}@{operator\texttt{"|}}!PuyoArray@{PuyoArray}}
+\doxysubsubsection{\texorpdfstring{operator\texttt{"|}()}{operator|()}}
+{\footnotesize\ttfamily const \mbox{\hyperlink{classPuyoArray}{Puyo\+Array}} Puyo\+Array\+::operator\texorpdfstring{$\vert$}{|} (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{classPuyoArray}{Puyo\+Array}} \&}]{puyo }\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+2つの盤面を合成した新しい盤面を生成する 
+
+
+\begin{DoxyParams}{引数}
+{\em puyo} & 合成する\+Puyo\+Arrayオブジェクト \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{戻り値}
+合成後の新しい\+Puyo\+Arrayオブジェクト 
+\end{DoxyReturn}
+\Hypertarget{classPuyoArray_a076e82138ada60e5946869ccba23f032}\label{classPuyoArray_a076e82138ada60e5946869ccba23f032} 
+\index{PuyoArray@{PuyoArray}!Rotate@{Rotate}}
+\index{Rotate@{Rotate}!PuyoArray@{PuyoArray}}
+\doxysubsubsection{\texorpdfstring{Rotate()}{Rotate()}}
+{\footnotesize\ttfamily void Puyo\+Array\+::\+Rotate (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{classPuyoArray}{Puyo\+Array}} \&}]{stack,  }\item[{bool}]{clockwise }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+ぷよを回転させる 
+
+
+\begin{DoxyParams}{引数}
+{\em stack} & 着地済み盤面（重なり・衝突判定用） \\
+\hline
+{\em clockwise} & trueの場合は時計回り、falseの場合は反時計回り \\
+\hline
+\end{DoxyParams}
+
+
+\doxysubsection{メンバ詳解}
+\Hypertarget{classPuyoArray_ac966bc0fdb924e7284710996cf5f6381}\label{classPuyoArray_ac966bc0fdb924e7284710996cf5f6381} 
+\index{PuyoArray@{PuyoArray}!puyo\_dir@{puyo\_dir}}
+\index{puyo\_dir@{puyo\_dir}!PuyoArray@{PuyoArray}}
+\doxysubsubsection{\texorpdfstring{puyo\_dir}{puyo\_dir}}
+{\footnotesize\ttfamily int Puyo\+Array\+::puyo\+\_\+dir}
+
+落下中のぷよの向き（0\+:右, 1\+:下, 2\+:左, 3\+:上） 
+
+このクラス詳解は次のファイルから抽出されました\+:\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{puyo_8cpp}{puyo.\+cpp}}\end{DoxyCompactItemize}

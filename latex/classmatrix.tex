@@ -1,0 +1,234 @@
+\doxysection{matrix\texorpdfstring{$<$}{<} T \texorpdfstring{$>$}{>} クラステンプレート}
+\hypertarget{classmatrix}{}\label{classmatrix}\index{matrix$<$ T $>$@{matrix$<$ T $>$}}
+
+
+2次元配列を管理するクラス  
+
+
+
+
+matrix\texorpdfstring{$<$}{<} T \texorpdfstring{$>$}{>} の継承関係図
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=157pt]{classmatrix__inherit__graph}
+\end{center}
+\end{figure}
+
+
+matrix\texorpdfstring{$<$}{<} T \texorpdfstring{$>$}{>} 連携図
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=157pt]{classmatrix__coll__graph}
+\end{center}
+\end{figure}
+\doxysubsubsection*{公開メンバ関数}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{classmatrix_a5bbbb47321f32b546b272239ab6c007b}{matrix}} ()
+\begin{DoxyCompactList}\small\item\em デフォルトコンストラクタ \end{DoxyCompactList}\item 
+\mbox{\hyperlink{classmatrix_ab7126cbd57c597bd868cce9b0e9de2f8}{matrix}} (int r, int c)
+\begin{DoxyCompactList}\small\item\em 行数と列数を指定して初期化するコンストラクタ \end{DoxyCompactList}\item 
+\mbox{\hyperlink{classmatrix_a79de0f59098cc3b57cf1909a18ae1d44}{matrix}} (const \mbox{\hyperlink{classmatrix}{matrix}} \&m)
+\begin{DoxyCompactList}\small\item\em コピーコンストラクタ \end{DoxyCompactList}\item 
+\mbox{\hyperlink{classmatrix}{matrix}} \& \mbox{\hyperlink{classmatrix_a716555ee6844cc27390f90333358a18c}{operator=}} (const \mbox{\hyperlink{classmatrix}{matrix}} \&m)
+\item 
+int \mbox{\hyperlink{classmatrix_ae26faeac77afd3958a7c1aebc6118d63}{rows}} () const
+\begin{DoxyCompactList}\small\item\em 行数を取得する \end{DoxyCompactList}\item 
+int \mbox{\hyperlink{classmatrix_a11844aedfea330e3481f2f03cfcfe437}{cols}} () const
+\begin{DoxyCompactList}\small\item\em 列数を取得する \end{DoxyCompactList}\item 
+T \& \mbox{\hyperlink{classmatrix_a2b7efa0d7cdf263a8d196db4ec6f2ff3}{operator()}} (int r, int c)
+\begin{DoxyCompactList}\small\item\em 2次元配列要素へのアクセス演算子 \end{DoxyCompactList}\item 
+const T \& \mbox{\hyperlink{classmatrix_a0b5634394b22dc3ee831c84dd1a85a4b}{operator()}} (int r, int c) const
+\item 
+void \mbox{\hyperlink{classmatrix_a9cd56b51f0cec4676d1ab80f3b08ae69}{print}} () const override
+\end{DoxyCompactItemize}
+\doxysubsection*{基底クラス \mbox{\hyperlink{classvector}{vector$<$ T $>$}} に属する継承公開メンバ関数}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{classvector_a00d237f22fd5eb1aa9a536993e82e54f}{vector}} ()
+\begin{DoxyCompactList}\small\item\em デフォルトコンストラクタ \end{DoxyCompactList}\item 
+\mbox{\hyperlink{classvector_a00254783685a8a822eb11f3882f83169}{vector}} (int n)
+\begin{DoxyCompactList}\small\item\em 要素数を指定して初期化するコンストラクタ \end{DoxyCompactList}\item 
+\mbox{\hyperlink{classvector_ac636edc485bffa973b50b8bdfb1cc9cb}{vector}} (const \mbox{\hyperlink{classvector}{vector}} \&v)
+\begin{DoxyCompactList}\small\item\em コピーコンストラクタ \end{DoxyCompactList}\item 
+virtual \mbox{\hyperlink{classvector_a4ea9eb826da9d46630a34d196f8b457c}{\texorpdfstring{$\sim$}{\string~}vector}} ()
+\begin{DoxyCompactList}\small\item\em デストラクタ \end{DoxyCompactList}\item 
+\mbox{\hyperlink{classvector}{vector}} \& \mbox{\hyperlink{classvector_a275c3bb8f9b3263b607f02789e793a25}{operator=}} (const \mbox{\hyperlink{classvector}{vector}} \&v)
+\begin{DoxyCompactList}\small\item\em 代入演算子 \end{DoxyCompactList}\item 
+int \mbox{\hyperlink{classvector_a11d1d386b9a39207a606f6bff1ff5b1e}{size}} () const
+\begin{DoxyCompactList}\small\item\em 配列の要素数を取得する \end{DoxyCompactList}\item 
+T \& \mbox{\hyperlink{classvector_ada1d472523a9fb3aef4e75c8137cf541}{operator\mbox{[}$\,$\mbox{]}}} (int index)
+\begin{DoxyCompactList}\small\item\em 配列要素へのアクセス演算子 \end{DoxyCompactList}\item 
+const T \& \mbox{\hyperlink{classvector_aa21d7ada8ca3095eb6555afd985ee537}{operator\mbox{[}$\,$\mbox{]}}} (int index) const
+\end{DoxyCompactItemize}
+\doxysubsubsection*{限定公開変数類}
+\begin{DoxyCompactItemize}
+\item 
+int \mbox{\hyperlink{classmatrix_ad705a58ca03670c6d9380f515384f5da}{num1}}
+\item 
+int \mbox{\hyperlink{classmatrix_a6007b414154919b67f11a74b1f3ecf76}{num2}}
+\end{DoxyCompactItemize}
+\doxysubsection*{基底クラス \mbox{\hyperlink{classvector}{vector$<$ T $>$}} に属する継承限定公開変数類}
+\begin{DoxyCompactItemize}
+\item 
+int \mbox{\hyperlink{classvector_a63c07ea5da5b8ae039959deb93b99d8a}{num}}
+\item 
+T \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{classvector_ae3f294e4ca47765d383dd23a06ccaf39}{x}}
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{詳解}
+\subsubsection*{template$<$class T$>$\newline
+class matrix$<$ T $>$}
+2次元配列を管理するクラス 
+
+
+\begin{DoxyTemplParams}{テンプレート引数}
+{\em T} & 配列に格納する要素の型 \\
+\hline
+\end{DoxyTemplParams}
+
+
+\doxysubsection{構築子と解体子}
+\Hypertarget{classmatrix_a5bbbb47321f32b546b272239ab6c007b}\label{classmatrix_a5bbbb47321f32b546b272239ab6c007b} 
+\index{matrix$<$ T $>$@{matrix$<$ T $>$}!matrix@{matrix}}
+\index{matrix@{matrix}!matrix$<$ T $>$@{matrix$<$ T $>$}}
+\doxysubsubsection{\texorpdfstring{matrix()}{matrix()}\hspace{0.1cm}{\footnotesize\ttfamily [1/3]}}
+{\footnotesize\ttfamily template$<$class T $>$ \\
+\mbox{\hyperlink{classmatrix}{matrix}}$<$ T $>$\mbox{\hyperlink{classmatrix}{\+::matrix}} (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+デフォルトコンストラクタ 
+
+\Hypertarget{classmatrix_ab7126cbd57c597bd868cce9b0e9de2f8}\label{classmatrix_ab7126cbd57c597bd868cce9b0e9de2f8} 
+\index{matrix$<$ T $>$@{matrix$<$ T $>$}!matrix@{matrix}}
+\index{matrix@{matrix}!matrix$<$ T $>$@{matrix$<$ T $>$}}
+\doxysubsubsection{\texorpdfstring{matrix()}{matrix()}\hspace{0.1cm}{\footnotesize\ttfamily [2/3]}}
+{\footnotesize\ttfamily template$<$class T $>$ \\
+\mbox{\hyperlink{classmatrix}{matrix}}$<$ T $>$\mbox{\hyperlink{classmatrix}{\+::matrix}} (\begin{DoxyParamCaption}\item[{int}]{r,  }\item[{int}]{c }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+行数と列数を指定して初期化するコンストラクタ 
+
+
+\begin{DoxyParams}{引数}
+{\em r} & 行数 \\
+\hline
+{\em c} & 列数 \\
+\hline
+\end{DoxyParams}
+\Hypertarget{classmatrix_a79de0f59098cc3b57cf1909a18ae1d44}\label{classmatrix_a79de0f59098cc3b57cf1909a18ae1d44} 
+\index{matrix$<$ T $>$@{matrix$<$ T $>$}!matrix@{matrix}}
+\index{matrix@{matrix}!matrix$<$ T $>$@{matrix$<$ T $>$}}
+\doxysubsubsection{\texorpdfstring{matrix()}{matrix()}\hspace{0.1cm}{\footnotesize\ttfamily [3/3]}}
+{\footnotesize\ttfamily template$<$class T $>$ \\
+\mbox{\hyperlink{classmatrix}{matrix}}$<$ T $>$\mbox{\hyperlink{classmatrix}{\+::matrix}} (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{classmatrix}{matrix}}$<$ T $>$ \&}]{m }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+コピーコンストラクタ 
+
+
+\begin{DoxyParams}{引数}
+{\em m} & コピー元のmatrixオブジェクト \\
+\hline
+\end{DoxyParams}
+
+
+\doxysubsection{関数詳解}
+\Hypertarget{classmatrix_a11844aedfea330e3481f2f03cfcfe437}\label{classmatrix_a11844aedfea330e3481f2f03cfcfe437} 
+\index{matrix$<$ T $>$@{matrix$<$ T $>$}!cols@{cols}}
+\index{cols@{cols}!matrix$<$ T $>$@{matrix$<$ T $>$}}
+\doxysubsubsection{\texorpdfstring{cols()}{cols()}}
+{\footnotesize\ttfamily template$<$class T $>$ \\
+int \mbox{\hyperlink{classmatrix}{matrix}}$<$ T $>$\+::cols (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+列数を取得する 
+
+\Hypertarget{classmatrix_a2b7efa0d7cdf263a8d196db4ec6f2ff3}\label{classmatrix_a2b7efa0d7cdf263a8d196db4ec6f2ff3} 
+\index{matrix$<$ T $>$@{matrix$<$ T $>$}!operator()@{operator()}}
+\index{operator()@{operator()}!matrix$<$ T $>$@{matrix$<$ T $>$}}
+\doxysubsubsection{\texorpdfstring{operator()()}{operator()()}\hspace{0.1cm}{\footnotesize\ttfamily [1/2]}}
+{\footnotesize\ttfamily template$<$class T $>$ \\
+T \& \mbox{\hyperlink{classmatrix}{matrix}}$<$ T $>$\+::operator() (\begin{DoxyParamCaption}\item[{int}]{r,  }\item[{int}]{c }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+2次元配列要素へのアクセス演算子 
+
+
+\begin{DoxyParams}{引数}
+{\em r} & 行インデックス \\
+\hline
+{\em c} & 列インデックス \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{戻り値}
+要素の参照 
+\end{DoxyReturn}
+\Hypertarget{classmatrix_a0b5634394b22dc3ee831c84dd1a85a4b}\label{classmatrix_a0b5634394b22dc3ee831c84dd1a85a4b} 
+\index{matrix$<$ T $>$@{matrix$<$ T $>$}!operator()@{operator()}}
+\index{operator()@{operator()}!matrix$<$ T $>$@{matrix$<$ T $>$}}
+\doxysubsubsection{\texorpdfstring{operator()()}{operator()()}\hspace{0.1cm}{\footnotesize\ttfamily [2/2]}}
+{\footnotesize\ttfamily template$<$class T $>$ \\
+const T \& \mbox{\hyperlink{classmatrix}{matrix}}$<$ T $>$\+::operator() (\begin{DoxyParamCaption}\item[{int}]{r,  }\item[{int}]{c }\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}}
+
+\Hypertarget{classmatrix_a716555ee6844cc27390f90333358a18c}\label{classmatrix_a716555ee6844cc27390f90333358a18c} 
+\index{matrix$<$ T $>$@{matrix$<$ T $>$}!operator=@{operator=}}
+\index{operator=@{operator=}!matrix$<$ T $>$@{matrix$<$ T $>$}}
+\doxysubsubsection{\texorpdfstring{operator=()}{operator=()}}
+{\footnotesize\ttfamily template$<$class T $>$ \\
+\mbox{\hyperlink{classmatrix}{matrix}} \& \mbox{\hyperlink{classmatrix}{matrix}}$<$ T $>$\+::operator= (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{classmatrix}{matrix}}$<$ T $>$ \&}]{m }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+\Hypertarget{classmatrix_a9cd56b51f0cec4676d1ab80f3b08ae69}\label{classmatrix_a9cd56b51f0cec4676d1ab80f3b08ae69} 
+\index{matrix$<$ T $>$@{matrix$<$ T $>$}!print@{print}}
+\index{print@{print}!matrix$<$ T $>$@{matrix$<$ T $>$}}
+\doxysubsubsection{\texorpdfstring{print()}{print()}}
+{\footnotesize\ttfamily template$<$class T $>$ \\
+void \mbox{\hyperlink{classmatrix}{matrix}}$<$ T $>$\+::print (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [override]}, {\ttfamily [virtual]}}
+
+
+
+\mbox{\hyperlink{classvector_a94e36d214afcc03032effc05632fd3a0}{vector$<$ T $>$}}を再実装しています。
+
+\Hypertarget{classmatrix_ae26faeac77afd3958a7c1aebc6118d63}\label{classmatrix_ae26faeac77afd3958a7c1aebc6118d63} 
+\index{matrix$<$ T $>$@{matrix$<$ T $>$}!rows@{rows}}
+\index{rows@{rows}!matrix$<$ T $>$@{matrix$<$ T $>$}}
+\doxysubsubsection{\texorpdfstring{rows()}{rows()}}
+{\footnotesize\ttfamily template$<$class T $>$ \\
+int \mbox{\hyperlink{classmatrix}{matrix}}$<$ T $>$\+::rows (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+行数を取得する 
+
+
+
+\doxysubsection{メンバ詳解}
+\Hypertarget{classmatrix_ad705a58ca03670c6d9380f515384f5da}\label{classmatrix_ad705a58ca03670c6d9380f515384f5da} 
+\index{matrix$<$ T $>$@{matrix$<$ T $>$}!num1@{num1}}
+\index{num1@{num1}!matrix$<$ T $>$@{matrix$<$ T $>$}}
+\doxysubsubsection{\texorpdfstring{num1}{num1}}
+{\footnotesize\ttfamily template$<$class T $>$ \\
+int \mbox{\hyperlink{classmatrix}{matrix}}$<$ T $>$\+::num1\hspace{0.3cm}{\ttfamily [protected]}}
+
+行数 \Hypertarget{classmatrix_a6007b414154919b67f11a74b1f3ecf76}\label{classmatrix_a6007b414154919b67f11a74b1f3ecf76} 
+\index{matrix$<$ T $>$@{matrix$<$ T $>$}!num2@{num2}}
+\index{num2@{num2}!matrix$<$ T $>$@{matrix$<$ T $>$}}
+\doxysubsubsection{\texorpdfstring{num2}{num2}}
+{\footnotesize\ttfamily template$<$class T $>$ \\
+int \mbox{\hyperlink{classmatrix}{matrix}}$<$ T $>$\+::num2\hspace{0.3cm}{\ttfamily [protected]}}
+
+列数 
+
+このクラス詳解は次のファイルから抽出されました\+:\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{puyo_8cpp}{puyo.\+cpp}}\end{DoxyCompactItemize}
